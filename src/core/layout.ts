@@ -106,10 +106,14 @@ export function findGutter(rows: Run[][]): Gutter | null {
 	return flowing(hasLeft) && flowing(hasRight) ? gutter : null;
 }
 
+/**
+ * Which column a piece of text is in. Sidebar lines often run a little into the gap,
+ * so a piece counts as left if it ends before the right column starts, and the other way round.
+ */
 function columnOf(x0: number, x1: number, g: Gutter | null): number {
 	if (!g) return -1;
-	if (x1 <= g.x0 + 2) return 0;
-	if (x0 >= g.x1 - 2) return 1;
+	if (x1 <= g.x1 - 2) return 0;
+	if (x0 >= g.x0 + 2) return 1;
 	return -1;
 }
 
@@ -154,7 +158,10 @@ export function humanLines(rows: Row[], page: number, firstLine = 1): Line[] {
 	const out: Line[] = [];
 	let band: number[] = [];
 	const flush = () => {
-		for (const col of [0, 1]) {
+		// Read first whichever column starts higher up, like a person does.
+		const firstRow = (col: number) => band.find((i) => rows[i]?.segments.some((s) => s.col === col)) ?? Number.POSITIVE_INFINITY;
+		const order = firstRow(1) < firstRow(0) ? [1, 0] : [0, 1];
+		for (const col of order) {
 			for (const i of band) {
 				const row = rows[i];
 				const segs = row.segments.filter((s) => s.col === col);
