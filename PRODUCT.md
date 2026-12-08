@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Proposed, not yet confirmed: Astro + React islands, TypeScript, Tailwind v4, pdf.js and mammoth + JSZip in the browser, Cloudflare Pages. Confirmed: everything runs client-side so hosting stays free; the builder uses @react-pdf/renderer for PDF export (Word export library not chosen yet). The code in this folder was written before the design stage and is scratch, not the incumbent design.
+Vite + React 19, TypeScript, Tailwind v4, pdf.js and mammoth + JSZip in the browser. Everything runs client-side so hosting stays free (static files, Cloudflare Pages for example). The builder exports PDF with @react-pdf/renderer and Word with JSZip. The code follows the Answer Sheet design in DESIGN.md.
 
 ## Users
 

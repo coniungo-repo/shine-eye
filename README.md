@@ -1,34 +1,53 @@
-# Resume X-ray
+# Shine Eye
 
-See your resume the way a hiring robot does. Free, no sign-up, and the file never leaves your browser.
+Shine Eye shows your CV the way a hiring robot reads it, then helps you rebuild it plain. It's free, there's no account, and your CV never leaves your browser.
 
-Upload a PDF or Word (.docx) resume and get:
+Many CVs use two columns, text boxes, icons or a photo. A person reads those pages without trouble. A simple parser reads straight across the page, so it can join a sidebar line to a job title, drop a heading or file your email as junk. Shine Eye prints your CV back as a marked answer sheet, so you can see exactly what it read and in which order.
 
-- **The X-ray**: each page with the order a simple parser reads it drawn on top. Two-column layouts show up as a line zigzagging across the gap.
-- **What the robot reads**: the plain text a parser pulls out, in its order, with junk characters (icon fonts, Wingdings bullets) highlighted.
-- **What it filed**: the name, contact details, sections, jobs, education and skills it could find.
-- **What to fix**: columns, text boxes, tables, header/footer content, hidden links, non-standard headings, missing dates, images, tiny text.
-- **Applying abroad or in Nigeria**: abroad mode also flags date of birth, state of origin, marital status, religion, photos, references and length.
+## What it does
 
-There's no "ATS score". Every system parses differently, so this shows what a simple parser gets instead of inventing a number.
+1. **Check a CV.** Drop in a PDF or Word (.docx) file. Shine Eye reads it the way a simple parser does and shows:
+   - the answer sheet: each page, numbered line by line, with pins where something went wrong;
+   - what the robot read: the raw text, in its order, with junk characters marked;
+   - what it filed: the name, contact details and sections it found, and what it lost;
+   - what to fix: each problem in plain words, with the lines it came from.
+2. **Rebuild it plain.** Shine Eye fills an editor from what it read. You correct it, then download one plain layout as a PDF or Word file. Shine Eye checks its own output in front of you and shows the before and after.
 
-## Stack
+Pick **Applying abroad or remote** or **Applying in Nigeria**. Abroad also flags a date of birth, state of origin, marital status, religion, a photo, references and length.
 
-Vite + React + TypeScript + Tailwind v4. Everything runs client-side, so hosting is free static files (Cloudflare Pages, for example).
+There's no score. Every hiring system reads differently, so Shine Eye shows what one simple parser gets instead of inventing a number. It doesn't promise interviews.
 
-- `pdfjs-dist` reads PDF text with positions, fonts, images and link annotations
-- `mammoth` + `jszip` read .docx body text, headers/footers, tables, text boxes and column settings
-- `src/core/layout.ts` groups text into rows, finds column gutters and builds both reading orders
-- `src/core/parse.ts` pulls out sections, contact details, jobs, education and skills
-- `src/core/checks.ts` turns all of that into issues
+## Private by design
+
+Everything runs in your browser. There's no server, no upload and no account. A draft you're editing is saved in this browser only.
 
 ## Develop
 
 ```bash
 pnpm install
 pnpm dev
-pnpm test
-pnpm build
 ```
 
-`samples/` holds the HTML sources for the example PDFs in `public/samples/` (printed with headless Chrome).
+```bash
+pnpm test     # Vitest
+pnpm lint     # oxlint
+pnpm build    # type-check and build static files into dist/
+```
+
+The build is static files, so any static host works.
+
+## How it's built
+
+Vite, React 19, TypeScript and Tailwind v4. Archivo and Martian Mono come from Fontsource.
+
+| Folder | What's in it |
+|---|---|
+| `src/core` | Reading files and checking them. `extract-pdf.ts` (pdf.js) and `extract-docx.ts` (mammoth and JSZip) pull out text with positions. `layout.ts` groups text into rows, finds column gaps and builds both reading orders. `parse.ts` finds sections, contact details, jobs, education and skills. `checks.ts` turns that into findings. |
+| `src/sheet` | The answer sheet: the page drawn line by line, the pins and the original page beside it. |
+| `src/check` | The check screens: home, reading, results, and the locked and scanned file screens. |
+| `src/rebuild` | The editor, the plain preview, the PDF (@react-pdf/renderer) and Word exports, and the before and after. |
+| `src/ui` | Shared pieces: buttons, chips, fields, choices, the top bar and footer. |
+| `src/lib` | Formatting, verdict wording and small hooks. |
+| `src/styles` | Colours, type and the base styles. |
+
+`DESIGN.md` is the design system and `PRODUCT.md` is the product brief. `samples/` holds the HTML sources for the example CVs. The people in them are made up.
