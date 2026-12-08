@@ -2,7 +2,8 @@
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "shine-eye",
 	"compatibility_date": "2026-12-01",
-	"workers_dev": true,
+	"workers_dev": false,
 	"preview_urls": false,
+	"routes": [{ "pattern": "shine-eye.babatundetaiwo.com", "custom_domain": true }],
 	"assets": { "directory": "./dist", "not_found_handling": "single-page-application" }
 }
