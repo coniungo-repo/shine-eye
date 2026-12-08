@@ -26,6 +26,8 @@ const KNOWN: string[][] = [
 	["C#", "c sharp", ".net", "dotnet"],
 	["C++", "cpp"],
 	["Rust"],
+	["Elixir"],
+	["Scala"],
 	["Dart"],
 	["Flutter"],
 	["React", "react.js", "reactjs"],
@@ -59,7 +61,32 @@ const KNOWN: string[][] = [
 	["Google Cloud", "gcp", "google cloud platform"],
 	["Firebase"],
 	["Linux"],
+	["GitHub Actions"],
 	["Git", "github", "gitlab"],
+	["Code review", "code reviews"],
+	["System design"],
+	["Event-driven architecture", "event-driven", "event driven"],
+	["gRPC"],
+	["OAuth", "oauth 2.0", "oauth2"],
+	["PCI DSS", "pci-dss"],
+	["Open banking"],
+	["API integration", "api integrations", "api-based integrations"],
+	["Payment gateways", "payment gateway"],
+	["Observability"],
+	["Datadog"],
+	["Grafana"],
+	["Prometheus"],
+	["OpenTelemetry"],
+	["Redux"],
+	["React Query", "tanstack query"],
+	["Zustand"],
+	["Storybook"],
+	["Playwright"],
+	["Vercel"],
+	["Webpack"],
+	["Vite"],
+	["Web performance", "core web vitals"],
+	["Accessibility", "wcag", "a11y"],
 	["CI/CD", "ci cd", "continuous integration"],
 	["Microservices"],
 	["Unit testing", "unit tests"],
@@ -92,6 +119,15 @@ const KNOWN: string[][] = [
 	["Statistics"],
 	["R"],
 	["SPSS"],
+	["pandas"],
+	["NumPy"],
+	["Power Query"],
+	["VLOOKUP"],
+	["Pivot tables", "pivot table"],
+	["Metabase"],
+	["Cohort analysis", "cohort analyses"],
+	["Credit scoring"],
+	["Data modelling", "data modeling"],
 	["Stata"],
 	["ETL"],
 	["dbt"],
@@ -112,6 +148,13 @@ const KNOWN: string[][] = [
 	["Wireframing", "wireframes"],
 	["Prototyping", "prototypes"],
 	["Design systems", "design system"],
+	["UX design", "ux", "user experience"],
+	["UI design", "ui", "user interface design"],
+	["Interaction design"],
+	["Information architecture"],
+	["Visual design"],
+	["Motion design"],
+	["Lottie"],
 	["Product management"],
 	["Roadmapping", "product roadmap", "roadmaps"],
 	["A/B testing", "ab testing", "a b testing"],
@@ -124,6 +167,15 @@ const KNOWN: string[][] = [
 	["Forecasting"],
 	["Accounting"],
 	["Bookkeeping"],
+	["Reconciliation", "reconciliations", "bank reconciliation", "bank reconciliations"],
+	["Settlement"],
+	["Cash flow management", "cash flow"],
+	["Management accounts"],
+	["Financial analysis"],
+	["VAT"],
+	["WHT", "withholding tax"],
+	["PAYE"],
+	["Zoho Books"],
 	["Auditing", "audit"],
 	["Taxation", "tax"],
 	["IFRS"],
@@ -142,7 +194,12 @@ const KNOWN: string[][] = [
 	["Procurement"],
 	["Supply chain", "supply chain management"],
 	["Logistics"],
-	["Inventory management"],
+	["Inventory management", "inventory"],
+	["Warehouse management", "wms"],
+	["ERP"],
+	["Fleet management", "fleet"],
+	["Last-mile delivery", "last mile"],
+	["HSE", "health and safety"],
 	["Operations management"],
 	["Customer service", "customer support"],
 	["Customer success"],
@@ -150,6 +207,9 @@ const KNOWN: string[][] = [
 	["Salesforce"],
 	["HubSpot"],
 	["Zendesk"],
+	["Freshdesk"],
+	["Live chat"],
+	["Call centre", "call center"],
 	["Sales"],
 	["Business development"],
 	["Account management"],
@@ -157,7 +217,10 @@ const KNOWN: string[][] = [
 	["Recruitment", "recruiting", "talent acquisition"],
 	["Onboarding"],
 	["HR", "human resources"],
-	["Training"],
+	["HRIS"],
+	["Employee relations"],
+	["Performance management"],
+	["Labour law", "labour act", "labor law"],
 	// Marketing and content
 	["Digital marketing"],
 	["Social media", "social media management", "social media marketing"],
@@ -171,6 +234,13 @@ const KNOWN: string[][] = [
 	["Content writing"],
 	["Brand strategy", "branding"],
 	["Market research"],
+	["Competitor analysis", "competitive analysis"],
+	["Lead generation"],
+	["Campaign management", "marketing campaigns"],
+	["Go-to-market", "go to market", "gtm"],
+	["Instagram"],
+	["TikTok"],
+	["LinkedIn"],
 	["Public relations", "pr"],
 	["WordPress"],
 	["Shopify"],
@@ -180,12 +250,14 @@ const KNOWN: string[][] = [
 	["Word", "microsoft word", "ms word"],
 	["PowerPoint", "microsoft powerpoint"],
 	["Google Workspace", "g suite", "gsuite"],
+	["Google Sheets"],
+	["Attention to detail"],
 	["Communication", "communication skills"],
 	["Leadership"],
 	["Problem solving", "problem-solving"],
 	["Presentation", "presentations", "presentation skills"],
 	["Research"],
-	["Mentoring"],
+	["Mentoring", "mentor", "mentorship"],
 	// Qualifications
 	["ACCA"],
 	["ICAN"],
@@ -211,7 +283,7 @@ const NOT_TERMS = new Set(
 		"a", "an", "and", "the", "or", "to", "in", "on", "at", "of", "for", "with", "by", "from", "as", "is", "are", "be", "we", "you", "our", "your",
 		"us", "uk", "eu", "usa", "uae", "it", "i", "cv", "ok", "am", "pm", "gmt", "wat", "est", "pst", "utc", "ngn", "usd", "gbp", "eur", "ceo", "cto",
 		"cfo", "coo", "vp", "faq", "q1", "q2", "q3", "q4", "kpi", "kpis", "okr", "okrs", "etc", "eg", "ie", "nb", "asap", "tbd", "n/a", "llc", "ltd", "plc",
-		"inc", "remote", "hybrid", "onsite", "lagos", "abuja", "nigeria", "london", "apply", "about", "role", "job", "team", "we're", "you'll",
+		"inc", "remote", "hybrid", "onsite", "hmo", "pfa", "nhf", "wpm", "eeo", "pto", "ote", "esop", "rsu", "faqs", "cet", "wfh", "firs", "cac", "lasg", "lagos", "abuja", "nigeria", "london", "apply", "about", "role", "job", "team", "we're", "you'll",
 	].map((w) => w.toLowerCase()),
 );
 
@@ -244,10 +316,10 @@ function pattern(alias: string): RegExp {
 	return p;
 }
 
-/** True when the text mentions the term by any of its names. */
+/** True when the text mentions the term by any of its names. Names of one or two letters (Go, R, UX) must be written like a name. */
 export function mentions(text: string, term: Term): boolean {
 	const t = normalise(text);
-	return term.aliases.some((a) => pattern(a).test(t));
+	return term.aliases.some((a) => (a.length > 2 ? pattern(a).test(t) : shortNameFits(text, a, term.label)));
 }
 
 /** One-letter and two-letter names (R, Go, ML) only count when the posting writes them like a name: "Go" or "GO", not "go". */
@@ -269,38 +341,45 @@ export function termOf(label: string): Term {
 	return known ?? { label: clean, aliases: [clean.toLowerCase()] };
 }
 
-/** Words that look like the name of a tool or a qualification: acronyms, CamelCase, and names like Node.js, C++ or C#. */
-const NAME_LIKE = /(?<![A-Za-z0-9])(?:[A-Z]{2,6}s?|[A-Z][a-z]+[A-Z][A-Za-z]+|[A-Za-z][A-Za-z0-9]*(?:\.js|\+\+|#))(?![A-Za-z0-9+#])/g;
+/** Words that look like the name of a tool or a qualification: acronyms, CamelCase (HubSpot, gRPC), and names like Node.js, C++ or C#. */
+const NAME_LIKE = /(?<![A-Za-z0-9])(?:[A-Z]{2,6}s?|[A-Z][a-z]+[A-Z][A-Za-z]+|[a-z]{1,3}[A-Z][A-Za-z]+|[A-Za-z][A-Za-z0-9]*(?:\.js|\+\+|#))(?![A-Za-z0-9+#])/g;
 
 /** The skills, tools and qualifications a job posting asks for, most mentioned first. */
 export function extractTerms(posting: string, limit = 30): Term[] {
 	const text = normalise(posting);
-	const found: { term: Term; count: number; at: number }[] = [];
+	type Hit = { term: Term; spans: [number, number][]; at: number };
+	const known: Hit[] = [];
 
 	for (const term of KNOWN_TERMS) {
-		let count = 0;
-		let at = Number.POSITIVE_INFINITY;
+		const spans: [number, number][] = [];
 		for (const alias of term.aliases) {
 			if (!shortNameFits(posting, alias, term.label)) continue;
-			const g = new RegExp(pattern(alias).source, "gi");
-			for (const m of text.matchAll(g)) {
-				count++;
-				at = Math.min(at, m.index ?? at);
+			for (const m of text.matchAll(new RegExp(pattern(alias).source, "gi"))) {
+				const start = m.index ?? 0;
+				spans.push([start, start + m[0].length]);
 			}
 		}
-		if (count) found.push({ term, count, at });
+		if (spans.length) known.push({ term, spans, at: Math.min(...spans.map((sp) => sp[0])) });
 	}
 
-	// Names we don't know yet, like a company's own tools.
-	const covered = (word: string) => found.some((f) => f.term.aliases.includes(word.toLowerCase()) || mentions(word, f.term));
+	// A term only ever seen inside a longer one ("research" in "UX research", "BI" in "Power BI") is part of that one.
+	const inside = (sp: [number, number], self: Hit) =>
+		known.some((o) => o !== self && o.spans.some(([a, b]) => a <= sp[0] && sp[1] <= b && b - a > sp[1] - sp[0]));
+	const kept = known.filter((h) => !h.spans.every((sp) => inside(sp, h)));
+	const found = kept.map((h) => ({ term: h.term, count: h.spans.length, at: h.at }));
+
+	// Names we don't know yet, like a company's own tools. Pieces of names we already have ("CI" in "CI/CD",
+	// "MS" in "MS Office") and plurals ("APIs", "SLAs") don't count separately.
+	const words = new Set(kept.flatMap((h) => h.term.aliases.flatMap((a) => a.split(/[\s/.-]+/))));
+	const singular = (key: string) => (key.length > 3 && key.endsWith("s") ? key.slice(0, -1) : key);
 	const extra = new Map<string, { term: Term; count: number; at: number }>();
 	for (const m of posting.matchAll(NAME_LIKE)) {
 		const word = m[0];
-		const key = word.toLowerCase();
-		if (NOT_TERMS.has(key) || NOT_TERMS.has(key.replace(/s$/, "")) || covered(word)) continue;
+		const key = singular(word.toLowerCase());
+		if (NOT_TERMS.has(key) || NOT_TERMS.has(word.toLowerCase()) || words.has(key) || kept.some((h) => mentions(word, h.term))) continue;
 		const seen = extra.get(key);
 		if (seen) seen.count++;
-		else extra.set(key, { term: { label: word, aliases: [key] }, count: 1, at: m.index ?? 0 });
+		else extra.set(key, { term: { label: word.length > 3 && /[A-Z]s$/.test(word) ? word.slice(0, -1) : word, aliases: [key, `${key}s`] }, count: 1, at: m.index ?? 0 });
 	}
 	found.push(...extra.values());
 

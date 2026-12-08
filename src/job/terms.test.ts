@@ -37,7 +37,40 @@ describe("extractTerms", () => {
 	});
 });
 
+describe("extractTerms on everyday postings", () => {
+	const labels = (posting: string) => extractTerms(posting).map((t) => t.label);
+
+	it("doesn't split names into their pieces", () => {
+		const got = labels("Improve our CI/CD pipelines. Dashboards in Power BI. Proficient in MS Office. Strong user research skills.");
+		expect(got).toEqual(expect.arrayContaining(["CI/CD", "Power BI", "Microsoft Office", "UX research"]));
+		for (const piece of ["CI", "CD", "BI", "MS", "Research"]) expect(got).not.toContain(piece);
+	});
+
+	it("counts plurals once", () => {
+		const got = labels("Experience with REST APIs and our API platform. Track SLAs and agree each SLA with partners.");
+		expect(got.filter((l) => /^SLA/.test(l))).toEqual(["SLA"]);
+		expect(got).not.toContain("APIs");
+	});
+
+	it("leaves out benefits and admin words", () => {
+		const got = labels("Benefits: HMO, PFA pension, 13th month. Typing speed of 40 WPM. Comply with FIRS rules on VAT and WHT.");
+		for (const word of ["HMO", "PFA", "WPM", "FIRS"]) expect(got).not.toContain(word);
+		expect(got).toEqual(expect.arrayContaining(["VAT", "WHT"]));
+	});
+
+	it("finds names written like gRPC", () => {
+		expect(labels("Services talk over gRPC and eBPF probes")).toEqual(expect.arrayContaining(["gRPC", "eBPF"]));
+	});
+});
+
 describe("mentions", () => {
+	it("only counts short names written like a name", () => {
+		expect(mentions("Led the go-live for 3 banks", termOf("Go"))).toBe(false);
+		expect(mentions("Services in Go and Python", termOf("Go"))).toBe(true);
+		expect(mentions("Built dashboards in R", termOf("R"))).toBe(true);
+		expect(mentions("Wrote a report for r/finance", termOf("R"))).toBe(false);
+	});
+
 	it("matches other names for the same thing", () => {
 		const node = termOf("Node.js");
 		expect(mentions("Built APIs in NodeJS", node)).toBe(true);
