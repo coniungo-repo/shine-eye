@@ -32,12 +32,16 @@ export interface Row {
 	segments: Segment[];
 }
 
-export interface PageLink {
-	url: string;
+/** A rectangle on a page, in points, origin top-left. */
+export interface Box {
 	x0: number;
 	y0: number;
 	x1: number;
 	y1: number;
+}
+
+export interface PageLink extends Box {
+	url: string;
 }
 
 export interface PageLayout {
@@ -46,6 +50,8 @@ export interface PageLayout {
 	rows: Row[];
 	gutter: Gutter | null;
 	imageCount: number;
+	/** Where each picture sits, leaving out tiny ones like icons. */
+	images: Box[];
 	links: PageLink[];
 }
 
@@ -57,6 +63,8 @@ export interface Line {
 	bold: boolean;
 	/** Set for DOCX headings (h1–h6). */
 	headingStyle?: boolean;
+	/** The robot's line number this came from (1-based). Set when lines are re-ordered. */
+	source?: number;
 }
 
 export interface DocxSignals {
@@ -101,13 +109,19 @@ export type SectionKind =
 export interface Section {
 	kind: SectionKind;
 	heading: string;
+	/** Line number of the heading (1-based, in the robot's numbering). */
+	headingLine: number;
 	lines: string[];
+	/** The robot's line number for each entry in `lines`. */
+	lineNumbers: number[];
 }
 
 export interface Entry {
 	dates: string;
 	title: string;
 	detail: string;
+	/** Index of the date line within the lines that were parsed. */
+	index: number;
 }
 
 export interface Parsed {
@@ -122,19 +136,53 @@ export interface Parsed {
 	bodySize: number;
 }
 
-export type Severity = "critical" | "high" | "medium" | "low";
-
-export interface Issue {
-	id: string;
-	severity: Severity;
-	title: string;
-	detail: string;
-	evidence?: string[];
-}
-
 export type Target = "abroad" | "nigeria";
 
+/** Serious, Worth fixing, Small. */
+export type Level = "serious" | "worth" | "small";
+
+/** Where a finding's pin goes: a point on a page, in points. */
+export interface Pin {
+	page: number;
+	x: number;
+	y: number;
+}
+
+export interface Evidence {
+	line: number;
+	text: string;
+	/** The part that went wrong, underlined. */
+	mark?: string;
+}
+
+export interface Finding {
+	id: string;
+	level: Level;
+	title: string;
+	/** What happened, in plain words. */
+	explain: string;
+	/** What to do. */
+	fix: string;
+	/** The robot's line numbers this is about. */
+	lines: number[];
+	/** Used instead of line numbers when the problem isn't a line, like a photo. */
+	where?: string;
+	evidence?: Evidence;
+	/** Extra examples, such as the details it found. */
+	examples?: string[];
+	pin?: Pin;
+	/** Set when the two columns explain this finding. */
+	cause?: "columns";
+	/** The section the robot lost, such as "Education". */
+	lost?: string;
+}
+
 export interface Report {
-	issues: Issue[];
+	/** True when there was no text to read at all. */
+	blocked: boolean;
+	findings: Finding[];
+	/** Short labels for checks that passed, such as "one column". */
 	passed: string[];
+	/** How many checks ran for this file and target. */
+	checks: number;
 }

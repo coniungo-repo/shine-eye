@@ -193,16 +193,15 @@ export function parse(lines: Line[]): Parsed {
 
 	const sections: Section[] = [];
 	let current: Section | null = null;
-	const preamble: string[] = [];
 	lines.forEach((l, i) => {
 		const kind = known[i] ?? (isUnknownHeading(l, i) ? "unknown" : null);
+		const number = l.source ?? i + 1;
 		if (kind) {
-			current = { kind, heading: l.text.trim(), lines: [] };
+			current = { kind, heading: l.text.trim().replace(/:$/, ""), headingLine: number, lines: [], lineNumbers: [] };
 			sections.push(current);
 		} else if (current) {
 			current.lines.push(l.text);
-		} else {
-			preamble.push(l.text);
+			current.lineNumbers.push(number);
 		}
 	});
 
@@ -256,7 +255,7 @@ export function parseExperience(lines: string[]): Entry[] {
 		const prevOk = titleLike(prev) && !prevUsed;
 		const title = rest || (prevOk ? prev : "");
 		const detail = rest && prevOk ? prev : !rest && titleLike(next) && next.length < 50 ? next : "";
-		entries.push({ dates: m[0].trim(), title, detail });
+		entries.push({ dates: m[0].trim(), title, detail, index: i });
 	});
 	return entries;
 }

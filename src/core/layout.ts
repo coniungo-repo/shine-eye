@@ -146,13 +146,17 @@ export function robotLines(rows: Row[], page: number): Line[] {
 	}));
 }
 
-/** How a human reads: full-width rows break the page into bands; each band is read column by column. */
-export function humanLines(rows: Row[], page: number): Line[] {
+/**
+ * How a human reads: full-width rows break the page into bands; each band is read column by column.
+ * `firstLine` is the robot's line number for the page's first row, so each line can point back to it.
+ */
+export function humanLines(rows: Row[], page: number, firstLine = 1): Line[] {
 	const out: Line[] = [];
-	let band: Row[] = [];
+	let band: number[] = [];
 	const flush = () => {
 		for (const col of [0, 1]) {
-			for (const row of band) {
+			for (const i of band) {
+				const row = rows[i];
 				const segs = row.segments.filter((s) => s.col === col);
 				if (segs.length) {
 					out.push({
@@ -160,20 +164,32 @@ export function humanLines(rows: Row[], page: number): Line[] {
 						page,
 						fontSize: row.fontSize,
 						bold: row.bold,
+						source: firstLine + i,
 					});
 				}
 			}
 		}
 		band = [];
 	};
-	for (const row of rows) {
+	rows.forEach((row, i) => {
 		if (row.segments.some((s) => s.col === -1)) {
 			flush();
-			out.push(...robotLines([row], page));
+			out.push({ ...robotLines([row], page)[0], source: firstLine + i });
 		} else {
-			band.push(row);
+			band.push(i);
 		}
-	}
+	});
 	flush();
+	return out;
+}
+
+/** The whole document in human reading order, each line pointing back to the robot's line number. */
+export function humanOrder(pages: { rows: Row[] }[]): Line[] {
+	const out: Line[] = [];
+	let first = 1;
+	pages.forEach((p, i) => {
+		out.push(...humanLines(p.rows, i + 1, first));
+		first += p.rows.length;
+	});
 	return out;
 }
