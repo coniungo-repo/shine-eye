@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T00:32:48+00:00",
+  "title": "Design System: Shine Eye",
+  "extensions": {
+    "colorMeta": {
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet White",
+        "canonical": "#FFFFFF",
+        "oklch": "oklch(100.0% 0.000 0.0)",
+        "tonalRamp": [
+          "oklch(15% 0.000 0.0)",
+          "oklch(26% 0.000 0.0)",
+          "oklch(38% 0.000 0.0)",
+          "oklch(49% 0.000 0.0)",
+          "oklch(61% 0.000 0.0)",
+          "oklch(72% 0.000 0.0)",
+          "oklch(84% 0.000 0.0)",
+          "oklch(95% 0.000 0.0)"
+        ]
+      },
+      "sheet-tint": {
+        "role": "secondary",
+        "displayName": "Sheet Tint",
+        "canonical": "#EDF5F0",
+        "oklch": "oklch(96.3% 0.011 158.8)",
+        "tonalRamp": [
+          "oklch(15% 0.011 158.8)",
+          "oklch(26% 0.011 158.8)",
+          "oklch(38% 0.011 158.8)",
+          "oklch(49% 0.011 158.8)",
+          "oklch(61% 0.011 158.8)",
+          "oklch(72% 0.011 158.8)",
+          "oklch(84% 0.011 158.8)",
+          "oklch(95% 0.011 158.8)"
+        ]
+      },
+      "dropout-line": {
+        "role": "secondary",
+        "displayName": "Drop-out Rule",
+        "canonical": "#CFE6D8",
+        "oklch": "oklch(90.4% 0.031 159.0)",
+        "tonalRamp": [
+          "oklch(15% 0.031 159.0)",
+          "oklch(26% 0.031 159.0)",
+          "oklch(38% 0.031 159.0)",
+          "oklch(49% 0.031 159.0)",
+          "oklch(61% 0.031 159.0)",
+          "oklch(72% 0.031 159.0)",
+          "oklch(84% 0.031 159.0)",
+          "oklch(95% 0.031 159.0)"
+        ]
+      },
+      "dropout": {
+        "role": "secondary",
+        "displayName": "Drop-out Green",
+        "canonical": "#7DBF9C",
+        "oklch": "oklch(75.0% 0.085 160.3)",
+        "tonalRamp": [
+          "oklch(15% 0.085 160.3)",
+          "oklch(26% 0.085 160.3)",
+          "oklch(38% 0.085 160.3)",
+          "oklch(49% 0.085 160.3)",
+          "oklch(61% 0.085 160.3)",
+          "oklch(72% 0.085 160.3)",
+          "oklch(84% 0.085 160.3)",
+          "oklch(95% 0.085 160.3)"
+        ]
+      },
+      "dropout-ink": {
+        "role": "secondary",
+        "displayName": "Drop-out Ink",
+        "canonical": "#1F5E45",
+        "oklch": "oklch(43.4% 0.077 163.5)",
+        "tonalRamp": [
+          "oklch(15% 0.077 163.5)",
+          "oklch(26% 0.077 163.5)",
+          "oklch(38% 0.077 163.5)",
+          "oklch(49% 0.077 163.5)",
+          "oklch(61% 0.077 163.5)",
+          "oklch(72% 0.077 163.5)",
+          "oklch(84% 0.077 163.5)",
+          "oklch(95% 0.077 163.5)"
+        ]
+      },
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "canonical": "#1C1F22",
+        "oklch": "oklch(23.7% 0.007 248.1)",
+        "tonalRamp": [
+          "oklch(15% 0.007 248.1)",
+          "oklch(26% 0.007 248.1)",
+          "oklch(38% 0.007 248.1)",
+          "oklch(49% 0.007 248.1)",
+          "oklch(61% 0.007 248.1)",
+          "oklch(72% 0.007 248.1)",
+          "oklch(84% 0.007 248.1)",
+          "oklch(95% 0.007 248.1)"
+        ]
+      },
+      "graphite-2": {
+        "role": "neutral",
+        "displayName": "Graphite 2",
+        "canonical": "#4A5056",
+        "oklch": "oklch(42.8% 0.013 248.1)",
+        "tonalRamp": [
+          "oklch(15% 0.013 248.1)",
+          "oklch(26% 0.013 248.1)",
+          "oklch(38% 0.013 248.1)",
+          "oklch(49% 0.013 248.1)",
+          "oklch(61% 0.013 248.1)",
+          "oklch(72% 0.013 248.1)",
+          "oklch(84% 0.013 248.1)",
+          "oklch(95% 0.013 248.1)"
+        ]
+      },
+      "graphite-3": {
+        "role": "neutral",
+        "displayName": "Graphite 3",
+        "canonical": "#646B71",
+        "oklch": "oklch(52.4% 0.013 243.8)",
+        "tonalRamp": [
+          "oklch(15% 0.013 243.8)",
+          "oklch(26% 0.013 243.8)",
+          "oklch(38% 0.013 243.8)",
+          "oklch(49% 0.013 243.8)",
+          "oklch(61% 0.013 243.8)",
+          "oklch(72% 0.013 243.8)",
+          "oklch(84% 0.013 243.8)",
+          "oklch(95% 0.013 243.8)"
+        ]
+      },
+      "mark": {
+        "role": "primary",
+        "displayName": "Scanner Mark",
+        "canonical": "#000000",
+        "oklch": "oklch(0.0% 0.000 0.0)",
+        "tonalRamp": [
+          "oklch(15% 0.000 0.0)",
+          "oklch(26% 0.000 0.0)",
+          "oklch(38% 0.000 0.0)",
+          "oklch(49% 0.000 0.0)",
+          "oklch(61% 0.000 0.0)",
+          "oklch(72% 0.000 0.0)",
+          "oklch(84% 0.000 0.0)",
+          "oklch(95% 0.000 0.0)"
+        ]
+      },
+      "biro-blue": {
+        "role": "tertiary",
+        "displayName": "Blue Biro",
+        "canonical": "#1D4FB8",
+        "oklch": "oklch(46.2% 0.175 262.6)",
+        "tonalRamp": [
+          "oklch(15% 0.175 262.6)",
+          "oklch(26% 0.175 262.6)",
+          "oklch(38% 0.175 262.6)",
+          "oklch(49% 0.175 262.6)",
+          "oklch(61% 0.175 262.6)",
+          "oklch(72% 0.175 262.6)",
+          "oklch(84% 0.175 262.6)",
+          "oklch(95% 0.175 262.6)"
+        ]
+      },
+      "blocker": {
+        "role": "tertiary",
+        "displayName": "Red Biro",
+        "canonical": "#B42318",
+        "oklch": "oklch(50.0% 0.182 29.5)",
+        "tonalRamp": [
+          "oklch(15% 0.182 29.5)",
+          "oklch(26% 0.182 29.5)",
+          "oklch(38% 0.182 29.5)",
+          "oklch(49% 0.182 29.5)",
+          "oklch(61% 0.182 29.5)",
+          "oklch(72% 0.182 29.5)",
+          "oklch(84% 0.182 29.5)",
+          "oklch(95% 0.182 29.5)"
+        ]
+      },
+      "serious": {
+        "role": "tertiary",
+        "displayName": "Serious Orange",
+        "canonical": "#B54708",
+        "oklch": "oklch(53.9% 0.156 43.0)",
+        "tonalRamp": [
+          "oklch(15% 0.156 43.0)",
+          "oklch(26% 0.156 43.0)",
+          "oklch(38% 0.156 43.0)",
+          "oklch(49% 0.156 43.0)",
+          "oklch(61% 0.156 43.0)",
+          "oklch(72% 0.156 43.0)",
+          "oklch(84% 0.156 43.0)",
+          "oklch(95% 0.156 43.0)"
+        ]
+      },
+      "fix": {
+        "role": "tertiary",
+        "displayName": "Worth-fixing Ochre",
+        "canonical": "#8A6100",
+        "oklch": "oklch(52.2% 0.108 79.7)",
+        "tonalRamp": [
+          "oklch(15% 0.108 79.7)",
+          "oklch(26% 0.108 79.7)",
+          "oklch(38% 0.108 79.7)",
+          "oklch(49% 0.108 79.7)",
+          "oklch(61% 0.108 79.7)",
+          "oklch(72% 0.108 79.7)",
+          "oklch(84% 0.108 79.7)",
+          "oklch(95% 0.108 79.7)"
+        ]
+      },
+      "minor": {
+        "role": "tertiary",
+        "displayName": "Small Slate",
+        "canonical": "#5B6672",
+        "oklch": "oklch(50.5% 0.023 250.6)",
+        "tonalRamp": [
+          "oklch(15% 0.023 250.6)",
+          "oklch(26% 0.023 250.6)",
+          "oklch(38% 0.023 250.6)",
+          "oklch(49% 0.023 250.6)",
+          "oklch(61% 0.023 250.6)",
+          "oklch(72% 0.023 250.6)",
+          "oklch(84% 0.023 250.6)",
+          "oklch(95% 0.023 250.6)"
+        ]
+      },
+      "serious-tint": {
+        "role": "tertiary",
+        "displayName": "Serious Tint",
+        "canonical": "#F9EBDD",
+        "oklch": "oklch(94.7% 0.024 67.5)",
+        "tonalRamp": [
+          "oklch(15% 0.024 67.5)",
+          "oklch(26% 0.024 67.5)",
+          "oklch(38% 0.024 67.5)",
+          "oklch(49% 0.024 67.5)",
+          "oklch(61% 0.024 67.5)",
+          "oklch(72% 0.024 67.5)",
+          "oklch(84% 0.024 67.5)",
+          "oklch(95% 0.024 67.5)"
+        ]
+      },
+      "fix-tint": {
+        "role": "tertiary",
+        "displayName": "Worth-fixing Tint",
+        "canonical": "#F6EEDA",
+        "oklch": "oklch(95.0% 0.028 88.8)",
+        "tonalRamp": [
+          "oklch(15% 0.028 88.8)",
+          "oklch(26% 0.028 88.8)",
+          "oklch(38% 0.028 88.8)",
+          "oklch(49% 0.028 88.8)",
+          "oklch(61% 0.028 88.8)",
+          "oklch(72% 0.028 88.8)",
+          "oklch(84% 0.028 88.8)",
+          "oklch(95% 0.028 88.8)"
+        ]
+      },
+      "minor-tint": {
+        "role": "tertiary",
+        "displayName": "Small Tint",
+        "canonical": "#ECEEF0",
+        "oklch": "oklch(94.8% 0.003 247.9)",
+        "tonalRamp": [
+          "oklch(15% 0.003 247.9)",
+          "oklch(26% 0.003 247.9)",
+          "oklch(38% 0.003 247.9)",
+          "oklch(49% 0.003 247.9)",
+          "oklch(61% 0.003 247.9)",
+          "oklch(72% 0.003 247.9)",
+          "oklch(84% 0.003 247.9)",
+          "oklch(95% 0.003 247.9)"
+        ]
+      },
+      "pass-tint": {
+        "role": "tertiary",
+        "displayName": "Pass Tint",
+        "canonical": "#E6ECF8",
+        "oklch": "oklch(94.2% 0.017 264.5)",
+        "tonalRamp": [
+          "oklch(15% 0.017 264.5)",
+          "oklch(26% 0.017 264.5)",
+          "oklch(38% 0.017 264.5)",
+          "oklch(49% 0.017 264.5)",
+          "oklch(61% 0.017 264.5)",
+          "oklch(72% 0.017 264.5)",
+          "oklch(84% 0.017 264.5)",
+          "oklch(95% 0.017 264.5)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The home headline only. Archivo 80% width."
+      },
+      "display-phone": {
+        "displayName": "Display, phone",
+        "purpose": "The home headline at 390px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The one-sentence verdict on every result, scan and error screen. Balanced wrap."
+      },
+      "headline-phone": {
+        "displayName": "Headline, phone",
+        "purpose": "The verdict at 390px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section and group headings: Serious, Before and after, How it read the page."
+      },
+      "row-title": {
+        "displayName": "Row title",
+        "purpose": "Finding titles and scan step titles."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The line under a verdict or the home headline, up to 680px wide, in Graphite 2."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Finding explanations and To fix lines, up to 580px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase, Drop-out Ink. Names inside a box: the file strip, evidence boxes, table heads."
+      },
+      "label-panel": {
+        "displayName": "Label, panel",
+        "purpose": "Uppercase, Drop-out Ink. Names a column, panel or form step."
+      },
+      "chip": {
+        "displayName": "Chip",
+        "purpose": "Severity chip words: Serious, Worth fixing, Small."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "The one black button."
+      },
+      "button-secondary": {
+        "displayName": "Button, secondary",
+        "purpose": "Outlined actions."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The lowercase shine eye wordmark in the top bar."
+      },
+      "robot": {
+        "displayName": "Robot",
+        "purpose": "The robot's extracted text and file names. Martian Mono only."
+      },
+      "robot-ref": {
+        "displayName": "Robot ref",
+        "purpose": "Line references and sheet line numbers."
+      },
+      "robot-quote": {
+        "displayName": "Robot quote",
+        "purpose": "Evidence quoted inside a finding."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 1px 2px rgba(28,31,34,0.06), 0 18px 40px rgba(28,31,34,0.10)",
+        "purpose": "Under the answer sheet and the CV preview page, nowhere else."
+      },
+      {
+        "name": "sheet-share",
+        "value": "0 2px 4px rgba(28,31,34,0.06), 0 24px 56px rgba(28,31,34,0.14)",
+        "purpose": "The same shadow scaled up for the 1200x630 share image only."
+      }
+    ],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one black button on a screen, with a 20px line icon.",
+      "html": "<button class=\"ds-btn-primary\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/></svg>Rebuild it plain</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px 0 18px; background: var(--color-mark, #000000); color: var(--color-sheet, #FFFFFF); border: none; border-radius: var(--radius-box, 3px); font-family: var(--font-ui, \"Archivo\"), sans-serif; font-size: 17px; line-height: 20px; font-weight: 600; cursor: pointer; transition: background 0.15s; } .ds-btn-primary svg { width: 20px; height: 20px; flex-shrink: 0; } .ds-btn-primary:hover { background: var(--color-graphite, #1C1F22); } .ds-btn-primary:focus-visible { outline: 2px solid var(--color-mark, #000000); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined action for everything that is not the one black button, including Check another CV on a clean result.",
+      "html": "<button class=\"ds-btn-secondary\">Check another CV</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; background: transparent; color: var(--color-mark, #000000); border: 1.5px solid var(--color-mark, #000000); border-radius: var(--radius-box, 3px); font-family: var(--font-ui, \"Archivo\"), sans-serif; font-size: 16px; line-height: 20px; font-weight: 600; cursor: pointer; transition: background 0.15s; } .ds-btn-secondary:hover { background: var(--color-sheet-tint, #EDF5F0); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--color-mark, #000000); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "link",
+      "description": "Graphite underlined link in a 44px row.",
+      "html": "<a class=\"ds-link\" href=\"#\">Replay the reading</a>",
+      "css": ".ds-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-graphite, #1C1F22); font-family: var(--font-ui, \"Archivo\"), sans-serif; font-size: 15px; line-height: 20px; font-weight: 600; text-decoration: underline 1px; text-underline-offset: 3px; } .ds-link:hover { color: var(--color-mark, #000000); text-decoration-thickness: 2px; } .ds-link:focus-visible { outline: 2px solid var(--color-mark, #000000); outline-offset: 3px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Tinted answer field with a ruled underline; the line it came from sits right of the label in mono.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-head\"><span class=\"ds-field-label\">Job title</span><span class=\"ds-field-ref\">from line 13</span></span><input class=\"ds-field-input\" value=\"Accounts Officer\"><span class=\"ds-field-help\">One line per point. Start each with what you did.</span></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 6px; width: 340px; } .ds-field-head { display: flex; justify-content: space-between; align-items: baseline; } .ds-field-label { font-family: var(--font-ui, \"Archivo\"), sans-serif; font-size: 14px; line-height: 18px; font-weight: 600; color: var(--color-graphite, #1C1F22); } .ds-field-ref { font-family: var(--font-robot, \"Martian Mono\"), ui-monospace, monospace; font-stretch: 87.5%; font-variation-settings: \"wdth\" 87.5; font-size: 13px; line-height: 18px; color: var(--color-dropout-ink, #1F5E45); } .ds-field-input { height: 50px; padding: 0 14px; background: var(--color-sheet-tint, #EDF5F0); color: var(--color-graphite, #1C1F22); border: none; border-bottom: 1.5px solid var(--color-graphite-3, #646B71); border-radius: 3px 3px 0 0; font-family: var(--font-ui, \"Archivo\"), sans-serif; font-size: 16px; line-height: 22px; outline: none; } .ds-field-input::placeholder { color: var(--color-graphite-3, #646B71); } .ds-field-input:focus, .ds-field-input:focus-visible { border-bottom: 2px solid var(--color-mark, #000000); caret-color: var(--color-mark, #000000); } .ds-field-help { font-family: var(--font-ui, \"Archivo\"), sans-serif; font-size: 13px; line-height: 18px; color: var(--color-graphite-2, #4A5056); }"
+    },
+    {
+      "name": "Severity Chips",
+      "kind": "chip",
+      "refersTo": "chip-serious",
+      "description": "Tint fill and ink in one of three words, used the same in chips, the tally and group headings.",
+      "html": "<div class=\"ds-chips\"><span class=\"ds-chip ds-chip-serious\">Serious</span><span class=\"ds-chip ds-chip-fix\">Worth fixing</span><span class=\"ds-chip ds-chip-small\">Small</span></div>",
+      "css": ".ds-chips { display: flex; gap: 8px; } .ds-chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--radius-box, 3px); font-family: var(--font-ui, \"Archivo\"), sans-serif; font-size: 13px; line-height: 16px; font-weight: 600; } .ds-chip-serious { background: var(--color-serious-tint, #F9EBDD); color: var(--color-serious, #B54708); } .ds-chip-fix { background: var(--color-fix-tint, #F6EEDA); color: var(--color-fix, #8A6100); } .ds-chip-small { background: var(--color-minor-tint, #ECEEF0); color: var(--color-minor, #5B6672); }"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "top-bar",
+      "description": "Sheet-tint bar with logo, the two tabs (current underlined 3px in black) and the privacy note.",
+      "html": "<nav class=\"ds-topbar\"><div class=\"ds-topbar-left\"><span class=\"ds-logo\"><svg viewBox=\"0 0 40 40\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 10 H34 L6 20 H34 L6 30\" stroke=\"var(--color-graphite, #1C1F22)\" stroke-width=\"3.6\"/><path d=\"M6 30 H34\" stroke=\"var(--color-mark, #000000)\" stroke-width=\"3.6\"/></svg><span class=\"ds-wordmark\">shine eye</span></span><a class=\"ds-tab ds-tab-current\" href=\"#\">Check a CV</a><a class=\"ds-tab\" href=\"#\">Rebuild a CV</a></div><span class=\"ds-privacy\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/></svg>Read on this device. Nothing is uploaded.</span></nav>",
+      "css": ".ds-topbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; padding: 0 24px; background: var(--color-sheet-tint, #EDF5F0); border-bottom: 1px solid var(--color-dropout-line, #CFE6D8); } .ds-topbar-left { display: flex; align-items: center; gap: 28px; height: 64px; } .ds-logo { display: inline-flex; align-items: center; gap: 10px; margin-right: 20px; } .ds-logo svg { width: 28px; height: 28px; } .ds-wordmark { font-family: var(--font-ui, \"Archivo\"), sans-serif; font-size: 22px; line-height: 28px; font-weight: 700; font-stretch: 87.5%; font-variation-settings: \"wdth\" 87.5; letter-spacing: -0.03em; color: var(--color-graphite, #1C1F22); } .ds-tab { display: flex; align-items: center; height: 64px; padding-top: 3px; box-sizing: border-box; border-bottom: 3px solid transparent; font-family: var(--font-ui, \"Archivo\"), sans-serif; font-size: 16px; line-height: 20px; font-weight: 500; color: var(--color-graphite-2, #4A5056); text-decoration: none; } .ds-tab:hover { color: var(--color-graphite, #1C1F22); } .ds-tab:focus-visible { outline: 2px solid var(--color-mark, #000000); outline-offset: 3px; } .ds-tab-current { font-weight: 600; color: var(--color-graphite, #1C1F22); border-bottom-color: var(--color-mark, #000000); } .ds-privacy { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-ui, \"Archivo\"), sans-serif; font-size: 14px; line-height: 20px; color: var(--color-dropout-ink, #1F5E45); } .ds-privacy svg { width: 18px; height: 18px; }"
+    },
+    {
+      "name": "Finding Row",
+      "kind": "custom",
+      "refersTo": "pin",
+      "description": "A 60px finding row on fixed lanes: numbered pin, chip slot, title, mono line reference, chevron.",
+      "html": "<button class=\"ds-finding\"><span class=\"ds-pin\">2</span><span class=\"ds-finding-chip\"><span class=\"ds-chip ds-chip-serious\">Serious</span></span><span class=\"ds-finding-title\">The robot can't find your Experience section</span><span class=\"ds-finding-ref\">line 5</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg></button>",
+      "css": ".ds-finding { display: flex; align-items: center; gap: 12px; width: 100%; height: 60px; padding: 0; background: transparent; border: none; border-top: 1px solid var(--color-dropout-line, #CFE6D8); text-align: left; cursor: pointer; } .ds-pin { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex-shrink: 0; border-radius: 999px; background: var(--color-mark, #000000); color: var(--color-sheet, #FFFFFF); font-family: var(--font-ui, \"Archivo\"), sans-serif; font-size: 13px; line-height: 16px; font-weight: 700; } .ds-finding-chip { display: flex; width: 108px; flex-shrink: 0; } .ds-chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: var(--radius-box, 3px); font-family: var(--font-ui, \"Archivo\"), sans-serif; font-size: 13px; line-height: 16px; font-weight: 600; } .ds-chip-serious { background: var(--color-serious-tint, #F9EBDD); color: var(--color-serious, #B54708); } .ds-finding-title { flex: 1; font-family: var(--font-ui, \"Archivo\"), sans-serif; font-size: 17px; line-height: 24px; font-weight: 600; color: var(--color-graphite, #1C1F22); } .ds-finding-ref { width: 96px; flex-shrink: 0; text-align: right; font-family: var(--font-robot, \"Martian Mono\"), ui-monospace, monospace; font-stretch: 87.5%; font-variation-settings: \"wdth\" 87.5; font-size: 13px; line-height: 16px; color: var(--color-graphite-2, #4A5056); } .ds-finding svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--color-graphite-2, #4A5056); } .ds-finding:hover .ds-finding-title { text-decoration: underline 1px; text-underline-offset: 3px; } .ds-finding:focus-visible { outline: 2px solid var(--color-mark, #000000); outline-offset: 3px; }"
+    },
+    {
+      "name": "Evidence Box",
+      "kind": "card",
+      "refersTo": "evidence",
+      "description": "The robot's own words as proof, with the word that went wrong underlined in serious orange.",
+      "html": "<div class=\"ds-evidence\"><span class=\"ds-evidence-label\">What the robot read, line 9</span><span class=\"ds-evidence-quote\">State of Origin: Anambra <span class=\"ds-evidence-problem\">EDUCATION</span></span></div>",
+      "css": ".ds-evidence { display: flex; flex-direction: column; gap: 6px; max-width: 580px; padding: 12px 16px; background: var(--color-sheet-tint, #EDF5F0); border: 1px solid var(--color-dropout-line, #CFE6D8); border-radius: var(--radius-box, 3px); } .ds-evidence-label { font-family: var(--font-ui, \"Archivo\"), sans-serif; font-size: 13px; line-height: 16px; font-weight: 600; font-stretch: 75%; font-variation-settings: \"wdth\" 75; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-dropout-ink, #1F5E45); } .ds-evidence-quote { font-family: var(--font-robot, \"Martian Mono\"), ui-monospace, monospace; font-stretch: 87.5%; font-variation-settings: \"wdth\" 87.5; font-size: 15px; line-height: 22px; color: var(--color-graphite, #1C1F22); } .ds-evidence-problem { text-decoration: underline 1px var(--color-serious, #B54708); text-underline-offset: 4px; }"
+    },
+    {
+      "name": "Progress Bubbles",
+      "kind": "custom",
+      "refersTo": "bubble-done",
+      "description": "Answer-sheet bubbles for progress: done filled, current ringed with a dot, to do in drop-out green.",
+      "html": "<div class=\"ds-bubbles\" role=\"img\" aria-label=\"Step 3 of 5\"><span class=\"ds-bubble ds-bubble-done\"></span><span class=\"ds-join ds-join-done\"></span><span class=\"ds-bubble ds-bubble-done\"></span><span class=\"ds-join ds-join-done\"></span><span class=\"ds-bubble ds-bubble-current\"></span><span class=\"ds-join\"></span><span class=\"ds-bubble\"></span><span class=\"ds-join\"></span><span class=\"ds-bubble\"></span></div>",
+      "css": ".ds-bubbles { display: flex; align-items: center; width: 320px; } .ds-bubble { width: 18px; height: 18px; flex-shrink: 0; box-sizing: border-box; border-radius: 999px; border: 1.5px solid var(--color-dropout, #7DBF9C); display: flex; align-items: center; justify-content: center; } .ds-bubble-done { background: var(--color-mark, #000000); border: none; } .ds-bubble-current { border: 2px solid var(--color-mark, #000000); } .ds-bubble-current::after { content: \"\"; width: 7px; height: 7px; border-radius: 999px; background: var(--color-mark, #000000); } .ds-join { flex: 1; height: 1px; background: var(--color-dropout-line, #CFE6D8); } .ds-join-done { background: var(--color-graphite, #1C1F22); }"
+    },
+    {
+      "name": "Answer Sheet",
+      "kind": "custom",
+      "refersTo": "answer-sheet",
+      "description": "The signature: the CV reprinted as the robot read it, with timing marks, read lines, a read-across join, junk characters, a skipped photo and a pin.",
+      "html": "<div class=\"ds-sheet\"><div class=\"ds-row\"><span class=\"ds-num\">1</span><span class=\"ds-mark\"></span><span class=\"ds-lines\"><span class=\"ds-skip\"></span><span class=\"ds-bar ds-bar-l\"></span></span></div><div class=\"ds-row\"><span class=\"ds-num\"></span><span class=\"ds-mark\"></span><span class=\"ds-lines\"><span class=\"ds-gap\"></span><span class=\"ds-bar ds-bar-m\"></span></span></div><div class=\"ds-row\"><span class=\"ds-num\"></span><span class=\"ds-mark\"></span><span class=\"ds-lines\"><span class=\"ds-bar ds-bar-s\"></span><span class=\"ds-across\"></span><span class=\"ds-bar ds-bar-m\"></span><span class=\"ds-pin\">2</span></span></div><div class=\"ds-row\"><span class=\"ds-num\"></span><span class=\"ds-mark\"></span><span class=\"ds-lines\"><span class=\"ds-junk\"></span><span class=\"ds-bar ds-bar-s\"></span><span class=\"ds-across\"></span><span class=\"ds-bar ds-bar-l\"></span></span></div><div class=\"ds-row\"><span class=\"ds-num\">5</span><span class=\"ds-mark\"></span><span class=\"ds-lines\"><span class=\"ds-bar ds-bar-l\"></span></span></div></div>",
+      "css": ".ds-sheet { width: 340px; padding: 18px 20px 18px 0; background: var(--color-sheet, #FFFFFF); border: 1px solid var(--color-dropout-line, #CFE6D8); box-shadow: 0 1px 2px rgba(28,31,34,0.06), 0 18px 40px rgba(28,31,34,0.10); } .ds-row { display: flex; align-items: center; gap: 8px; height: 22px; } .ds-num { width: 26px; text-align: right; font-family: var(--font-robot, \"Martian Mono\"), ui-monospace, monospace; font-stretch: 87.5%; font-variation-settings: \"wdth\" 87.5; font-size: 13px; line-height: 16px; color: var(--color-dropout-ink, #1F5E45); } .ds-mark { width: 12px; height: 6px; background: var(--color-mark, #000000); flex-shrink: 0; } .ds-lines { display: flex; align-items: center; gap: 6px; flex: 1; height: 22px; padding-left: 10px; border-left: 1px solid var(--color-dropout-line, #CFE6D8); } .ds-bar { height: 5px; background: var(--color-graphite, #1C1F22); } .ds-bar-l { flex: 1; } .ds-bar-m { width: 120px; } .ds-bar-s { width: 60px; } .ds-gap { width: 28px; } .ds-across { position: relative; width: 28px; height: 1px; background: var(--color-graphite, #1C1F22); } .ds-across::after { content: \"\"; position: absolute; left: 11px; top: -2px; width: 5px; height: 5px; border-radius: 999px; background: var(--color-serious, #B54708); } .ds-junk { width: 8px; height: 8px; box-sizing: border-box; border: 1.5px solid var(--color-serious, #B54708); flex-shrink: 0; } .ds-skip { width: 20px; height: 20px; flex-shrink: 0; box-sizing: border-box; border-radius: 999px; border: 1px dashed var(--color-dropout, #7DBF9C); background: repeating-linear-gradient(135deg, transparent 0 3px, var(--color-dropout, #7DBF9C) 3px 4px); } .ds-pin { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex-shrink: 0; box-sizing: border-box; border-radius: 999px; background: var(--color-mark, #000000); border: 2px solid var(--color-sheet, #FFFFFF); color: var(--color-sheet, #FFFFFF); font-family: var(--font-ui, \"Archivo\"), sans-serif; font-size: 13px; line-height: 16px; font-weight: 700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Machine-Marked Answer Sheet",
+    "overview": "Shine Eye prints a CV back the way a JAMB or WAEC answer sheet comes out of the marking machine. Drop-out ink is the colour a scanner cannot see, so everything the robot skipped is printed in drop-out green, and everything it read is pencil graphite. Solid black is the machine's own mark: timing marks down the margin, filled bubbles, numbered pins and the one action on the screen. Red and blue biro are kept for the two verdicts that matter: a hard failure, and a pass.\n\nIt is a working tool, calm and ruled. The ground is a pure white sheet, divided by hairline green rules into square-cornered boxes, with one soft shadow under the sheet itself and no other depth. Archivo carries every word Shine Eye says: condensed for labels and headlines, normal width for reading. Martian Mono appears only when the robot speaks, so people learn to tell its words from ours without being told.\n\nThe world refuses two category defaults: the white card checklist with a score gauge, and the dark \"x-ray\" screen. No score, percentage or grade appears anywhere. The proof is the robot's own text, line by line, pinned to the place on the sheet it came from.",
+    "keyCharacteristics": [
+      "Pure white sheet, drop-out green furniture, graphite for what was read.",
+      "Black only for marks, selection and the one action.",
+      "Square 3px boxes and hairline rules; circles only for bubbles and pins.",
+      "Archivo at three widths; Martian Mono for the robot's voice.",
+      "One shadow, under the answer sheet.",
+      "Severity in four words and four inks, never colour alone."
+    ],
+    "rules": [
+      {
+        "name": "The Drop-out Rule",
+        "body": "Drop-out green means skipped or form furniture: rules, tints, labels, unchecked bubbles and the parts of a page the robot never read. It never marks something the robot read and never fills an action. Text in green is always Drop-out Ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Black Button Rule",
+        "body": "Black is the machine's mark. It shows state, selection and the one action; a screen carries at most one black button, and every other action is outlined or a link.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Biros Rule",
+        "body": "Red biro is for hard failures only: the wrong file type, no text found, a locked file. Blue biro is for passed and \"this one\" only. Neither is used for links, emphasis or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Grey Attention Rule",
+        "body": "The current row in a scan or a text excerpt sits on Small Tint grey, never blue, so blue keeps meaning passed.",
+        "section": "colors"
+      },
+      {
+        "name": "The Robot Speaks Mono Rule",
+        "body": "Martian Mono is only for the robot: its extracted text, line references (\"lines 5–18\") and file names. Shine Eye's own words, counts and advice are Archivo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Form Label Rule",
+        "body": "Condensed uppercase labels name a field, a column, a table head or a step, as on a printed form. They never sit above a headline as a kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The 13px Floor Rule",
+        "body": "Nothing on screen is under 13px, including pin numerals, chips, line numbers and helper text.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Sheet Rule",
+        "body": "Only a sheet of paper casts a shadow. Everything else is flat, and depth comes from rules and tints.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Corner Rule",
+        "body": "Boxes are 3px and never rounder. Anything round is a bubble, a pin or a tally dot.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Severity First Rule",
+        "body": "Findings are grouped by severity, not by cause: Serious, then Worth fixing, then Small, then one passed line. People arrive about to apply, often that day, so the order of work matters more than the taxonomy. The cause is stated in each group's subhead (\"Both come from the two columns\", \"Quick changes, big difference abroad\"), and each finding row links to its numbered pin on the sheet.",
+        "section": "components"
+      },
+      {
+        "name": "The Quiet Clean Result Rule",
+        "body": "A clean result does not push the rebuild. There is no black button: \"Check another CV\" is outlined and \"Rebuild it plain anyway\" is a link. The passed panel (Pass Tint, Blue Biro tick, 20px padding) says what to fix, if anything, before applying.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do print what the robot read in Graphite (#1C1F22) and what it skipped in drop-out green, on a pure white sheet (#FFFFFF).",
+      "Do keep one black button per screen: Scanner Mark fill, 52px tall, 3px corners. Make every other action outlined or a link.",
+      "Do set the robot's words, line references and file names in Martian Mono at 87.5% width, and everything Shine Eye says in Archivo.",
+      "Do group findings by severity (Serious, Worth fixing, Small), state the cause in each group's subhead, and link each row to its numbered pin.",
+      "Do use the same severity words in chips, the tally and group headings, and pair every severity colour with its word.",
+      "Do show the robot's own text as the proof, in an evidence box, with the problem word underlined in Serious Orange.",
+      "Do lay repeated rows on fixed lanes: 24px pin, 108px chip slot, 96px right-aligned line reference.",
+      "Do keep tap targets at least 44px and text at least 13px."
+    ],
+    "donts": [
+      "Don't show a score, percentage, gauge or grade. The verdict is one sentence.",
+      "Don't set text in Drop-out Green (#7DBF9C); use Drop-out Ink (#1F5E45).",
+      "Don't use Red Biro for anything but hard failures, or Blue Biro for anything but passed and \"this one\".",
+      "Don't highlight the current row in blue; use Small Tint grey.",
+      "Don't give anything but a sheet a shadow; separate everything else with hairline rules.",
+      "Don't round a box past 3px or use pill shapes; circles are for bubbles, pins and tally dots.",
+      "Don't put a condensed uppercase label above a headline as a kicker.",
+      "Don't put a black button on a clean result.",
+      "Don't drift back to the white card checklist with a score gauge, or to a dark \"x-ray\" screen."
+    ]
+  }
+}
