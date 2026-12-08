@@ -34,7 +34,12 @@ pnpm lint     # oxlint
 pnpm build    # type-check and build static files into dist/
 ```
 
-The build is static files, so any static host works.
+The build is static files. It's served by a Cloudflare Worker with static assets (`wrangler.jsonc`), and `public/_headers` sets the security and cache headers. To deploy, put an account API token with Workers Scripts: Edit in `~/.config/shine-eye/cloudflare.env` as `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then:
+
+```bash
+set -a; . ~/.config/shine-eye/cloudflare.env; set +a
+pnpm run deploy
+```
 
 ## How it's built
 

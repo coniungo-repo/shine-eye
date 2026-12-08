@@ -1,2 +1,7 @@
 minimumReleaseAgeExclude:
   - lucide-react@1.89.0
+allowBuilds:
+  # Checks and links its platform binary (wrangler bundles with it).
+  esbuild: true
+  # Downloads the Workers runtime that wrangler uses for local dev.
+  workerd: true
