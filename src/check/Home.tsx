@@ -136,13 +136,29 @@ export function Home({
 		</div>
 	);
 
-	const scratch = (
-		<p className={`flex flex-wrap items-center gap-x-2 text-[15px] text-graphite-2 ${desktop ? "" : "justify-center"}`}>
+	const scratch = desktop ? (
+		<p className="flex flex-wrap items-center gap-x-2 text-[15px] text-graphite-2">
 			No CV file yet?
 			<LinkButton onClick={onScratch} className="font-semibold">
 				Start one from scratch
 			</LinkButton>
 		</p>
+	) : (
+		// On a phone the example sits far below, so offer it here too.
+		<div className="flex flex-col items-center gap-2 text-[15px] text-graphite-2">
+			<p className="flex flex-wrap items-center justify-center gap-x-2">
+				Just looking?
+				<LinkButton onClick={onExample} disabled={busy} className="font-semibold">
+					Check an example CV
+				</LinkButton>
+			</p>
+			<p className="flex flex-wrap items-center justify-center gap-x-2">
+				No CV file yet?
+				<LinkButton onClick={onScratch} className="font-semibold">
+					Start one from scratch
+				</LinkButton>
+			</p>
+		</div>
 	);
 
 	const example = (
