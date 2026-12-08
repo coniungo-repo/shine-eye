@@ -81,13 +81,13 @@ describe("parse", () => {
 
 	it("reads job entries from date ranges", () => {
 		const entries = parseExperience([
-			"Senior Engineer, Paystack Jan 2021 – Present",
+			"Senior Engineer, Harmattan Labs Jan 2021 – Present",
 			"• Built payouts",
 			"Product Designer",
 			"Flutterwave | 03/2018 - 12/2020",
 		]);
 		expect(entries).toHaveLength(2);
-		expect(entries[0]).toMatchObject({ dates: "Jan 2021 – Present", title: "Senior Engineer, Paystack" });
+		expect(entries[0]).toMatchObject({ dates: "Jan 2021 – Present", title: "Senior Engineer, Harmattan Labs" });
 		expect(entries[1].title).toBe("Flutterwave");
 		expect(entries[1].detail).toBe("Product Designer");
 	});
@@ -234,8 +234,8 @@ describe("experience edge cases", () => {
 		const entries = parseExperience([
 			"Designed the event pipeline that replaced nightly batch jobs with real-time reconciliation across",
 			"four banks",
-			"Software Engineer, Paystack Jul 2019 – Feb 2022",
+			"Software Engineer, Harmattan Labs Jul 2019 – Feb 2022",
 		]);
-		expect(entries[0]).toEqual({ dates: "Jul 2019 – Feb 2022", title: "Software Engineer, Paystack", detail: "", index: 2 });
+		expect(entries[0]).toEqual({ dates: "Jul 2019 – Feb 2022", title: "Software Engineer, Harmattan Labs", detail: "", index: 2 });
 	});
 });
