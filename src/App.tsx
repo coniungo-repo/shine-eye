@@ -1,212 +1,232 @@
-import { useCallback, useMemo, useRef, useState } from "react";
-import { PageXray } from "./components/PageXray";
-import { Fields, Issues, RobotText, Verdict } from "./components/Panels";
-import { type Analysis, analyzeFile, report } from "./core/analyze";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { Home, type Problem } from "./check/Home";
+import { Locked } from "./check/Locked";
+import { Reading } from "./check/Reading";
+import { Results } from "./check/Results";
+import { makeRun, type Run } from "./check/run";
+import { Scanned } from "./check/Scanned";
+import { analyzeFile, FileError, screenFile } from "./core/analyze";
 import type { Target } from "./core/types";
+import { useIsDesktop, useTab } from "./lib/hooks";
+import { download } from "./lib/download";
+import { type Draft, draftFrom, emptyDraft, loadDraft, saveDraft } from "./rebuild/draft";
+import { Editor } from "./rebuild/Editor";
+import { Export } from "./rebuild/Export";
+import { fileBase, type Plain, toPlain } from "./rebuild/plain";
+import { Footer } from "./ui/Footer";
+import { TopBar } from "./ui/TopBar";
 
-type Base = Omit<Analysis, "report">;
+type CheckView =
+	| { kind: "home"; problem: Problem | null }
+	| { kind: "reading"; run: Run }
+	| { kind: "results"; run: Run }
+	| { kind: "scanned"; run: Run }
+	| { kind: "locked"; fileName: string };
 
-function TargetToggle({ value, onChange }: { value: Target; onChange: (t: Target) => void }) {
-	const opt = (t: Target, label: string) => (
-		<button
-			type="button"
-			aria-pressed={value === t}
-			onClick={() => onChange(t)}
-			className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
-				value === t ? "bg-film-3 text-ink shadow-inner" : "text-ink-3 hover:text-ink-2"
-			}`}
-		>
-			{label}
-		</button>
-	);
-	return (
-		<div className="inline-flex items-center gap-1 rounded-lg border border-line bg-film-2 p-1">
-			{opt("abroad", "Applying abroad or remote")}
-			{opt("nigeria", "Applying in Nigeria")}
-		</div>
-	);
-}
+type RebuildView = { kind: "editor" } | { kind: "export"; made: Run; blob: Blob; plain: Plain };
 
-function Dropzone({ onFile, busy }: { onFile: (f: File) => void; busy: boolean }) {
-	const input = useRef<HTMLInputElement>(null);
-	const [over, setOver] = useState(false);
-	return (
-		<button
-			type="button"
-			onClick={() => input.current?.click()}
-			onDragOver={(e) => {
-				e.preventDefault();
-				setOver(true);
-			}}
-			onDragLeave={() => setOver(false)}
-			onDrop={(e) => {
-				e.preventDefault();
-				setOver(false);
-				const f = e.dataTransfer.files[0];
-				if (f) onFile(f);
-			}}
-			className={`group relative flex w-full flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border-2 border-dashed px-6 py-14 text-center transition-colors ${
-				over ? "border-glow bg-glow/5" : "border-line hover:border-ink-3"
-			}`}
-		>
-			{busy && <span className="scanline" />}
-			<span className="text-lg font-medium">{busy ? "Scanning…" : "Drop your resume here"}</span>
-			<span className="text-sm text-ink-3">PDF or Word (.docx) · or click to choose a file</span>
-			<input
-				ref={input}
-				type="file"
-				accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-				className="hidden"
-				onChange={(e) => {
-					const f = e.target.files?.[0];
-					if (f) onFile(f);
-					e.target.value = "";
-				}}
-			/>
-		</button>
-	);
-}
+const ACCEPT = ".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+const TITLES: Record<string, string> = {
+	home: "Shine Eye: see your CV the way a hiring robot reads it",
+	reading: "Reading your CV · Shine Eye",
+	results: "What the robot read · Shine Eye",
+	scanned: "The robot can't read this file · Shine Eye",
+	locked: "This PDF is locked · Shine Eye",
+	editor: "Rebuild it plain · Shine Eye",
+	export: "Your plain CV, checked · Shine Eye",
+};
 
 export default function App() {
-	const [base, setBase] = useState<Base | null>(null);
+	const desktop = useIsDesktop();
+	const [tab, setTab] = useTab();
 	const [target, setTarget] = useState<Target>("abroad");
+	const [check, setCheck] = useState<CheckView>({ kind: "home", problem: null });
 	const [busy, setBusy] = useState(false);
-	const [error, setError] = useState<string | null>(null);
-	const [tab, setTab] = useState<"text" | "fields">("text");
+	const [draft, setDraftState] = useState<Draft | null>(() => loadDraft());
+	const [source, setSource] = useState<Run | null>(null);
+	const [rebuild, setRebuild] = useState<RebuildView>({ kind: "editor" });
+	const [making, setMaking] = useState(false);
+	const [makeError, setMakeError] = useState<string | null>(null);
+	const picker = useRef<HTMLInputElement>(null);
 
-	const onFile = useCallback(async (file: File) => {
+	const setDraft = useCallback((d: Draft) => {
+		setDraftState(d);
+		saveDraft(d);
+	}, []);
+
+	// The Rebuild tab always has a draft to show, even on a first visit. It's saved on the first change.
+	const [blank] = useState(() => emptyDraft());
+	const shown = draft ?? { ...blank, target };
+
+	// Each new screen starts at the top, with its heading focused for screen readers.
+	const view = tab === "check" ? check.kind : rebuild.kind;
+	useEffect(() => {
+		document.title = TITLES[view] ?? TITLES.home ?? "";
+		window.scrollTo({ top: 0 });
+		const h = document.querySelector<HTMLElement>("main h1");
+		if (h && view !== "home") {
+			h.tabIndex = -1;
+			h.focus({ preventScroll: true });
+		}
+	}, [view]);
+
+	const onFile = async (file: File) => {
+		const problem = screenFile(file);
+		if (problem) {
+			setCheck({ kind: "home", problem: { problem: problem.problem as Problem["problem"], fileName: file.name } });
+			return;
+		}
 		setBusy(true);
-		setError(null);
 		try {
-			const result = await analyzeFile(file);
-			setBase((prev) => {
-				prev?.pdf?.loadingTask.destroy();
-				return result;
-			});
-			setTab("text");
-			requestAnimationFrame(() => document.getElementById("results")?.scrollIntoView({ behavior: "smooth" }));
-		} catch (e) {
-			setError(e instanceof Error ? e.message : "Something went wrong reading that file.");
+			const analysis = await analyzeFile(file);
+			const run = makeRun(analysis, target);
+			setCheck(run.report.blocked ? { kind: "scanned", run } : { kind: "reading", run });
+		} catch (error) {
+			if (error instanceof FileError && error.problem === "locked") setCheck({ kind: "locked", fileName: file.name });
+			else
+				setCheck({
+					kind: "home",
+					problem: { problem: error instanceof FileError ? (error.problem as Problem["problem"]) : "unreadable", fileName: file.name },
+				});
 		} finally {
 			setBusy(false);
 		}
-	}, []);
+		setTab("check");
+	};
 
-	const onSample = useCallback(
-		async (name: string) => {
-			const res = await fetch(`/samples/${name}`);
-			onFile(new File([await res.blob()], name));
-		},
-		[onFile],
-	);
+	const chooseFile = () => picker.current?.click();
+	const goHome = () => {
+		setCheck({ kind: "home", problem: null });
+		setTab("check");
+	};
 
-	const rep = useMemo(() => (base ? report(base.doc, base.parsed, target) : null), [base, target]);
+	const startRebuild = (run: Run) => {
+		setDraft(
+			draftFrom({
+				human: run.analysis.human,
+				robotKinds: run.analysis.parsed.sections.map((s) => s.kind),
+				robotName: run.analysis.parsed.name,
+				report: run.report,
+				fileName: run.analysis.file.name,
+				target: run.target,
+			}),
+		);
+		setSource(run);
+		setRebuild({ kind: "editor" });
+		setMakeError(null);
+		setTab("rebuild");
+	};
+
+	const startScratch = () => {
+		if (!draft || draft.source) setDraft(emptyDraft(target));
+		setSource(null);
+		setRebuild({ kind: "editor" });
+		setTab("rebuild");
+	};
+
+	const make = async () => {
+		const draft = shown;
+		setMaking(true);
+		setMakeError(null);
+		try {
+			const plain = toPlain(draft);
+			const { makePdf } = await import("./rebuild/pdf");
+			const blob = await makePdf(plain);
+			const file = new File([blob], `${fileBase(draft)}.pdf`, { type: "application/pdf" });
+			const made = makeRun(await analyzeFile(file), draft.target);
+			setRebuild({ kind: "export", made, blob, plain });
+		} catch {
+			setMakeError("We couldn't make the PDF. Try again, and if it keeps happening, download your draft as Word instead.");
+		} finally {
+			setMaking(false);
+		}
+	};
+
+	const before = source && shown.source?.fileName === source.analysis.file.name ? makeRun(source.analysis, shown.target) : null;
+
+	let body: ReactNode = null;
+	if (tab === "check") {
+		if (check.kind === "home")
+			body = (
+				<Home desktop={desktop} target={target} onTarget={setTarget} onFile={onFile} busy={busy} problem={check.problem} onScratch={startScratch} />
+			);
+		else if (check.kind === "reading")
+			body = (
+				<Reading
+					run={check.run}
+					desktop={desktop}
+					onDone={() => setCheck((c) => (c.kind === "reading" ? { kind: "results", run: c.run } : c))}
+					onStop={goHome}
+				/>
+			);
+		else if (check.kind === "results")
+			body = (
+				<Results
+					run={check.run}
+					desktop={desktop}
+					onTarget={(t) => {
+						setTarget(t);
+						setCheck({ kind: "results", run: makeRun(check.run.analysis, t) });
+					}}
+					onRebuild={() => startRebuild(check.run)}
+					onAnother={goHome}
+				/>
+			);
+		else if (check.kind === "scanned") body = <Scanned run={check.run} desktop={desktop} onScratch={startScratch} onChoose={chooseFile} />;
+		else body = <Locked fileName={check.fileName} desktop={desktop} onChoose={chooseFile} onScratch={startScratch} />;
+	} else {
+		if (rebuild.kind === "editor")
+			body = (
+				<Editor
+					draft={shown}
+					onChange={setDraft}
+					desktop={desktop}
+					onMake={make}
+					making={making}
+					error={makeError}
+					onCheckFile={goHome}
+				/>
+			);
+		else
+			body = (
+				<Export
+					made={rebuild.made}
+					before={before}
+					desktop={desktop}
+					onPdf={() => download(rebuild.blob, rebuild.made.analysis.file.name)}
+					onWord={async () => {
+						const { makeDocx } = await import("./rebuild/docx");
+						download(await makeDocx(rebuild.plain), `${fileBase(shown)}.docx`);
+					}}
+					onBack={() => setRebuild({ kind: "editor" })}
+				/>
+			);
+	}
 
 	return (
-		<div className="mx-auto flex max-w-6xl flex-col gap-12 px-5 pt-8 pb-20 sm:px-8">
-			<header className="flex items-center justify-between">
-				<a href="/" className="flex items-center gap-2 font-semibold tracking-tight">
-					<span className="grid size-6 place-items-center rounded bg-glow/15 text-[13px] text-glow">✕</span>
-					Resume X-ray
-				</a>
-				<span className="text-xs text-ink-3">Free · no sign-up · runs in your browser</span>
-			</header>
-
-			<section className="grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
-				<div className="flex flex-col gap-5">
-					<h1 className="text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl">
-						See your resume the way a hiring robot does.
-					</h1>
-					<p className="max-w-xl text-lg leading-relaxed text-pretty text-ink-2">
-						Applicant tracking systems pull the text out of your file and try to sort it into fields. Fancy layouts,
-						icons and text boxes can scramble it. Upload your resume to see exactly what comes out, and what to fix.
-					</p>
-					<p className="flex items-center gap-2 text-sm text-ink-3">
-						<span className="size-1.5 rounded-full bg-pass" />
-						Your file never leaves your device. Nothing is uploaded or stored.
-					</p>
-				</div>
-				<div className="flex flex-col gap-4">
-					<Dropzone onFile={onFile} busy={busy} />
-					<div className="flex flex-col items-center gap-3">
-						<TargetToggle value={target} onChange={setTarget} />
-						<p className="text-xs text-ink-3">
-							No resume handy? Try an example:{" "}
-							<button type="button" className="text-ink-2 underline underline-offset-2 hover:text-ink" onClick={() => onSample("two-column-example.pdf")}>
-								two-column
-							</button>{" "}
-							or{" "}
-							<button type="button" className="text-ink-2 underline underline-offset-2 hover:text-ink" onClick={() => onSample("one-column-example.pdf")}>
-								one-column
-							</button>
-						</p>
-					</div>
-					{error && (
-						<p role="alert" className="rounded-lg border border-critical/40 bg-critical/10 px-4 py-3 text-sm text-critical">
-							{error}
-						</p>
-					)}
-				</div>
-			</section>
-
-			{base && rep && (
-				<section id="results" className="flex scroll-mt-6 flex-col gap-8">
-					<div className="flex flex-col gap-1 border-t border-line pt-8">
-						<p className="font-mono text-xs text-ink-3">{base.doc.fileName}</p>
-						<Verdict report={rep} />
-					</div>
-
-					<div className="grid gap-8 lg:grid-cols-2">
-						<div className="flex flex-col gap-6">
-							{base.pdf && base.doc.pages ? (
-								base.doc.pages.map((p, i) => (
-									// biome-ignore lint/suspicious/noArrayIndexKey: pages are static
-									<PageXray key={`${base.doc.fileName}-${i}`} pdf={base.pdf!} layout={p} pageNumber={i + 1} />
-								))
-							) : (
-								<Issues report={rep} />
-							)}
-						</div>
-						<div className="flex flex-col gap-6">
-							<div className="flex flex-col gap-3">
-								<div role="tablist" className="flex gap-5 border-b border-line text-sm">
-									{(
-										[
-											["text", "What the robot reads"],
-											["fields", "What it filed"],
-										] as const
-									).map(([id, label]) => (
-										<button
-											key={id}
-											type="button"
-											role="tab"
-											aria-selected={tab === id}
-											onClick={() => setTab(id)}
-											className={`-mb-px border-b-2 pb-2 transition-colors ${
-												tab === id ? "border-glow text-ink" : "border-transparent text-ink-3 hover:text-ink-2"
-											}`}
-										>
-											{label}
-										</button>
-									))}
-								</div>
-								{tab === "text" ? <RobotText doc={base.doc} /> : <Fields parsed={base.parsed} />}
-							</div>
-							{base.pdf && <Issues report={rep} />}
-						</div>
-					</div>
-				</section>
-			)}
-
-			<footer className="flex flex-col gap-3 border-t border-line pt-8 text-sm leading-relaxed text-ink-3">
-				<p className="max-w-3xl">
-					<span className="text-ink-2">An honest note:</span> no tool can give you a real “ATS score”. Every system
-					parses differently, and most don't auto-reject on formatting. What does go wrong is predictable: columns,
-					tables, text boxes, icons, headers and unusual headings scramble the text. This tool shows you what a simple
-					parser gets, so you can fix the parts that break.
-				</p>
-				<p>Free for everyone, forever. No account, no paywall, no tracking.</p>
-			</footer>
+		<div className="flex min-h-dvh flex-col">
+			<a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-20 focus:bg-sheet focus:px-3 focus:py-2">
+				Skip to the page
+			</a>
+			<TopBar tab={tab} desktop={desktop} onTab={(t) => t === "rebuild" && rebuild.kind === "export" && setRebuild({ kind: "editor" })} />
+			<div id="main" className="flex-1">
+				{body}
+			</div>
+			<Footer desktop={desktop} />
+			<input
+				ref={picker}
+				type="file"
+				accept={ACCEPT}
+				className="sr-only"
+				tabIndex={-1}
+				aria-hidden="true"
+				onChange={(e) => {
+					const f = e.target.files?.[0];
+					e.target.value = "";
+					if (f) onFile(f);
+				}}
+			/>
 		</div>
 	);
 }
