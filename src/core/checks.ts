@@ -1,16 +1,17 @@
 import { DATE_RANGE, findEmails, findLinks, findPhones, headingKind } from "./parse";
 import type { Extracted, Finding, Level, PageLayout, Parsed, Pin, Report, Row, SectionKind, Target } from "./types";
 
+// oxlint-disable-next-line no-control-regex -- control characters are exactly what this looks for
 export const JUNK = /[\u0000-\u0008\u000B\u000C\u000E-\u001F-�]/;
 const JUNK_ALL = new RegExp(JUNK.source, "g");
 const LIGATURE = /[ﬀ-ﬆ]/;
 
 const PERSONAL: [string, RegExp][] = [
-	["date of birth", /\b(?:date of birth|d\.?o\.?b\.?|born on|age\s*[:\-]?\s*\d{2})\b/i],
-	["marital status", /\bmarital status\b|\bstatus\s*[:\-]\s*(?:single|married)\b/i],
+	["date of birth", /\b(?:date of birth|d\.?o\.?b\.?|born on|age\s*[:-]?\s*\d{2})\b/i],
+	["marital status", /\bmarital status\b|\bstatus\s*[:-]\s*(?:single|married)\b/i],
 	["state of origin", /\b(?:state of origin|l\.g\.a|lga|local government area)\b/i],
-	["religion", /\breligion\s*[:\-]/i],
-	["gender", /\b(?:gender|sex)\s*[:\-]/i],
+	["religion", /\breligion\s*[:-]/i],
+	["gender", /\b(?:gender|sex)\s*[:-]/i],
 	["next of kin", /\bnext of kin\b/i],
 	["NIN or BVN", /\b(?:nin|bvn|national identification)\b/i],
 ];
@@ -34,6 +35,8 @@ interface Ctx {
 	glued: Map<SectionKind, { line: number; heading: string }>;
 	/** Unknown headings another check has already explained. */
 	explained: Set<number>;
+	/** The wider column, when there are two. */
+	mainCol?: number;
 }
 
 interface Outcome {
@@ -43,12 +46,25 @@ interface Outcome {
 
 type Check = (c: Ctx) => Outcome | null;
 
-const SECTION_NAME: Partial<Record<SectionKind, string>> = {
+const SECTION_NAME: Record<SectionKind, string> = {
+	summary: "Summary",
 	experience: "Experience",
 	education: "Education",
 	skills: "Skills",
-	summary: "Summary",
+	projects: "Projects",
+	certifications: "Certificates",
+	awards: "Awards",
+	volunteering: "Volunteering",
+	languages: "Languages",
+	interests: "Interests",
+	references: "References",
+	publications: "Publications",
+	personal: "Personal details",
+	unknown: "",
 };
+
+/** Which lost heading matters most to a recruiter's search. */
+const LOST_ORDER: SectionKind[] = ["education", "skills", "summary", "certifications", "projects", "awards", "volunteering", "languages", "publications"];
 
 const FILED_WHAT: Partial<Record<SectionKind, string>> = {
 	experience: "your jobs were",
@@ -126,17 +142,20 @@ const columns: Check = (c) => {
 	const sidebarIsNarrow = g ? Math.min(g.x0 - minX, maxX - g.x1) < (maxX - minX) * 0.42 : false;
 	const across = sidebarIsNarrow ? "the end of a sidebar line" : "a line from the other column";
 
-	// Experience gets a finding of its own, so explain the other headings here.
-	const lost = [...c.glued.entries()].filter(([k]) => k !== "experience").sort((a, b) => a[1].line - b[1].line);
+	// Experience gets a finding of its own, so explain the other headings here, most useful first.
+	const lost = [...c.glued.entries()]
+		.filter(([k]) => LOST_ORDER.includes(k))
+		.sort((a, b) => LOST_ORDER.indexOf(a[0]) - LOST_ORDER.indexOf(b[0]));
+	if (g) c.mainCol = g.x0 - minX < maxX - g.x1 ? 1 : 0;
 	let explain = sidebarIsNarrow
 		? "The robot reads straight across the page, so every sidebar line runs into the line beside it."
 		: "The robot reads straight across the page, so lines from your two columns get stitched together.";
 	const [head, ...rest] = lost;
 	if (head) {
 		const [kind, at] = head;
-		const name = SECTION_NAME[kind] ?? at.heading;
+		const name = SECTION_NAME[kind] || at.heading;
 		explain += ` On line ${at.line} your ${name} heading got glued to ${across}, so ${FILED_WHAT[kind] ?? "what's under it was"} never filed under ${name}.`;
-		for (const [k, more] of rest) explain += ` The same happened to ${SECTION_NAME[k] ?? more.heading} on line ${more.line}.`;
+		for (const [k, more] of rest) explain += ` The same happened to ${SECTION_NAME[k] || more.heading} on line ${more.line}.`;
 	}
 
 	const onPage = crossing.filter((n) => c.rows[n - 1]?.page === first + 1);
@@ -152,7 +171,7 @@ const columns: Check = (c) => {
 					? "use one column. Rebuild it plain does this for you, or move your sidebar's contact details and skills to the top, under your name."
 					: "use one column. Rebuild it plain does this for you.",
 				lines: crossing,
-				...(head ? { lost: SECTION_NAME[head[0]] ?? head[1].heading } : {}),
+				...(head ? { lost: SECTION_NAME[head[0]] || head[1].heading } : {}),
 				...(evidenceLine
 					? { evidence: { line: evidenceLine, text: lineText(c, evidenceLine), ...(head ? { mark: head[1].heading } : {}) } }
 					: {}),
@@ -390,18 +409,30 @@ const headings: Check = (c) => {
 		return s;
 	};
 
+	/** The heading's own words, without the sidebar line it got glued to. */
+	const ownWords = (line: number, heading: string): { name: string; glued: boolean } => {
+		const placed = c.rows[line - 1];
+		const cols = new Set(placed?.row.segments.map((s) => s.col));
+		if (!placed || !cols.has(0) || !cols.has(1) || c.mainCol === undefined) return { name: heading, glued: false };
+		const own = placed.row.segments.filter((s) => s.col === c.mainCol).map((s) => s.text).join(" ");
+		return { name: own || heading, glued: true };
+	};
+
 	if (!kinds.has("experience")) {
 		const odd = pick((ls) => ls.some((l) => DATE_RANGE.test(l)));
 		const glued = c.glued.get("experience");
 		if (odd) {
+			const own = ownWords(odd.headingLine, odd.heading);
 			findings.push({
 				id: "missing-experience",
 				level: "serious",
 				title: "The robot can't find your Experience section",
-				explain: `Your jobs sit under “${odd.heading}”, a heading the robot doesn't know, so they weren't filed as experience.`,
-				fix: `call it “Experience” or “Work experience”.`,
+				explain: own.glued
+					? `Your jobs sit under “${own.name}”, a heading the robot doesn't know, and it got glued to a line from your sidebar. So your jobs weren't filed as experience.`
+					: `Your jobs sit under “${own.name}”, a heading the robot doesn't know, so they weren't filed as experience.`,
+				fix: own.glued ? "call it “Experience”, and use one column. Rebuild it plain does both for you." : "call it “Experience” or “Work experience”.",
 				lines: [odd.headingLine],
-				evidence: { line: odd.headingLine, text: lineText(c, odd.headingLine), mark: odd.heading },
+				evidence: { line: odd.headingLine, text: lineText(c, odd.headingLine), mark: own.name },
 				pin: pinAtEnd(c, odd.headingLine),
 			});
 		} else if (glued) {
