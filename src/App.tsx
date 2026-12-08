@@ -71,6 +71,18 @@ export default function App() {
 		}
 	}, [view]);
 
+	/** Runs the fictional two-column sample through the check, as if it were dropped in. */
+	const onExample = async () => {
+		const name = "two-column-example.pdf";
+		try {
+			const res = await fetch(`/samples/${name}`);
+			if (!res.ok) throw new Error(String(res.status));
+			await onFile(new File([await res.blob()], name, { type: "application/pdf" }));
+		} catch {
+			setCheck({ kind: "home", problem: { problem: "unreadable", fileName: name } });
+		}
+	};
+
 	const onFile = async (file: File) => {
 		const problem = screenFile(file);
 		if (problem) {
@@ -149,7 +161,7 @@ export default function App() {
 	if (tab === "check") {
 		if (check.kind === "home")
 			body = (
-				<Home desktop={desktop} target={target} onTarget={setTarget} onFile={onFile} busy={busy} problem={check.problem} onScratch={startScratch} />
+				<Home desktop={desktop} target={target} onTarget={setTarget} onFile={onFile} busy={busy} problem={check.problem} onScratch={startScratch} onExample={onExample} />
 			);
 		else if (check.kind === "reading")
 			body = (

@@ -1,4 +1,4 @@
-import { AlertCircle, FileUp, Lock } from "lucide-react";
+import { AlertCircle, ArrowRight, FileUp, Lock } from "lucide-react";
 import { type DragEvent, type ReactNode, useRef, useState } from "react";
 import type { FileProblem } from "../core/analyze";
 import type { Target } from "../core/types";
@@ -39,6 +39,7 @@ export function Home({
 	busy,
 	problem,
 	onScratch,
+	onExample,
 }: {
 	desktop: boolean;
 	target: Target;
@@ -47,6 +48,7 @@ export function Home({
 	busy: boolean;
 	problem: Problem | null;
 	onScratch: () => void;
+	onExample: () => void;
 }) {
 	const input = useRef<HTMLInputElement>(null);
 	const [over, setOver] = useState(false);
@@ -159,6 +161,11 @@ export function Home({
 			<div className="mt-6">
 				<Legend bridges skipped long />
 			</div>
+			<p className="mt-6 text-[15px] text-graphite-2">
+				<LinkButton icon={ArrowRight} onClick={onExample} disabled={busy} className="font-semibold">
+					Check this example CV
+				</LinkButton>
+			</p>
 		</aside>
 	);
 
