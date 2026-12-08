@@ -45,8 +45,8 @@ describe("jobs", () => {
 
 describe("schools", () => {
 	it("puts the course before the school and the town with the school", () => {
-		const [s] = schoolsFrom({ ...section(["B.Sc Computer Science, University of Nigeria, Nsukka 2014 – 2018"]), kind: "education" });
-		expect(s).toMatchObject({ course: "B.Sc Computer Science", school: "University of Nigeria, Nsukka", start: "2014", end: "2018" });
+		const [s] = schoolsFrom({ ...section(["B.Sc Computer Science, Eastgate University, Nsukka 2014 – 2018"]), kind: "education" });
+		expect(s).toMatchObject({ course: "B.Sc Computer Science", school: "Eastgate University, Nsukka", start: "2014", end: "2018" });
 	});
 });
 
@@ -62,7 +62,7 @@ describe("draft from a CV", () => {
 			line("EXPERIENCE", 4),
 			line("Analyst, Acme Jan 2020 – Present", 5),
 			line("EDUCATION", 9),
-			line("B.Sc Economics, University of Lagos 2015 – 2019", 10),
+			line("B.Sc Economics, Lagoon City University 2015 – 2019", 10),
 		];
 		const d = draftFrom({ human, robotKinds: ["experience"], robotName: "Amaka Bello", report: none, fileName: "cv.pdf", target: "abroad" });
 		expect(d.phone).toBe("+234 803 123 4567");

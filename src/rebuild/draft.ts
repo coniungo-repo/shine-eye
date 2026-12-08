@@ -193,7 +193,7 @@ export function schoolsFrom(section: Section): School[] {
 		const years = line.match(DATE_RANGE)?.[0] ?? line.match(YEARS)?.[0] ?? "";
 		const rest = line.replace(years, "").replace(/[,|–—-]\s*$/, "").trim();
 		const parts = rest.split(/,\s+|\s+\|\s+|\s+[–—-]\s+/).filter(Boolean);
-		// "B.Sc Computer Science, University of Nigeria, Nsukka": the course comes before the school, the town after it.
+		// "B.Sc Computer Science, Eastgate University, Nsukka": the course comes before the school, the town after it.
 		const at = parts.findIndex((p) => SCHOOL.test(p));
 		const school = at >= 0 ? parts.slice(at).join(", ") : "";
 		const course = (at >= 0 ? parts.slice(0, at) : parts).join(", ");

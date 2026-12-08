@@ -124,7 +124,7 @@ function SchoolFields({ school, set }: { school: School; set: (s: School) => voi
 	return (
 		<>
 			<Field label="Course or certificate" from={from(school.from)} placeholder="B.Sc. Accounting" value={school.course} onChange={(e) => set({ ...school, course: e.target.value })} />
-			<Field label="School" placeholder="University of Nigeria, Nsukka" value={school.school} onChange={(e) => set({ ...school, school: e.target.value })} />
+			<Field label="School" placeholder="Eastgate University, Nsukka" value={school.school} onChange={(e) => set({ ...school, school: e.target.value })} />
 			<div className="grid grid-cols-2 gap-3">
 				<Field label="Started" placeholder="2014" value={school.start} onChange={(e) => set({ ...school, start: e.target.value })} />
 				<Field label="Ended" placeholder="2018" value={school.end} onChange={(e) => set({ ...school, end: e.target.value })} />

@@ -111,7 +111,7 @@ describe("parse", () => {
 			line("WHAT I BRING", { bold: true }),
 			line("Calm under pressure"),
 			line("EDUCATION", { bold: true }),
-			line("B.Sc Computer Science, University of Lagos 2019"),
+			line("B.Sc Computer Science, Lagoon City University 2019"),
 		]);
 		expect(p.name).toBe("Amaka Bello");
 		expect(p.sections.map((s) => s.headingLine)).toEqual([3, 5, 7]);
@@ -192,7 +192,7 @@ describe("checks", () => {
 
 	it("traces a heading glued across two columns back to the robot's line", () => {
 		const runs: Run[] = [];
-		const left = ["CONTACT", "amaka@example.com", "+234 803 123 4567", "Lagos", "EDUCATION", "B.Sc, University of Lagos", "SKILLS", "Figma", "Research", "Writing"];
+		const left = ["CONTACT", "amaka@example.com", "+234 803 123 4567", "Lagos", "EDUCATION", "B.Sc, Lagoon City University", "SKILLS", "Figma", "Research", "Writing"];
 		const right = ["EXPERIENCE", "Designer, Acme Jan 2020 – Present", "• Led the redesign of the app", "• Ran research with users", "Designer, Bolt Mar 2018 – Dec 2019", "• Shipped the driver app", "• Built a design system", "• Wrote the guidelines", "• Mentored two designers", "• Ran weekly critiques"];
 		left.forEach((t, i) => runs.push(run(t, 40, 120 + i * 14)));
 		right.forEach((t, i) => runs.push(run(t, 220, 120 + i * 14)));
