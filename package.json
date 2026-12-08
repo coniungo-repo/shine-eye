@@ -1,5 +1,5 @@
 {
-  "name": "resume-xray",
+  "name": "shine-eye",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -11,7 +11,11 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource-variable/martian-mono": "5.3.1",
+    "@react-pdf/renderer": "4.9.2",
     "jszip": "^3.10.2",
+    "lucide-react": "1.89.0",
     "mammoth": "^1.13.1",
     "pdfjs-dist": "^6.5.438",
     "react": "^19.3.1",
