@@ -7,6 +7,7 @@ import { makeRun, type Run } from "./check/run";
 import { Scanned } from "./check/Scanned";
 import { analyzeFile, FileError, screenFile } from "./core/analyze";
 import type { Target } from "./core/types";
+import { type Job, loadJob, saveJob } from "./job/job";
 import { useIsDesktop, useTab } from "./lib/hooks";
 import { download } from "./lib/download";
 import { type Draft, draftFrom, emptyDraft, loadDraft, saveDraft } from "./rebuild/draft";
@@ -49,6 +50,11 @@ export default function App() {
 	const [making, setMaking] = useState(false);
 	const [makeError, setMakeError] = useState<string | null>(null);
 	const picker = useRef<HTMLInputElement>(null);
+	const [job, setJobState] = useState<Job | null>(() => loadJob());
+	const setJob = useCallback((j: Job | null) => {
+		setJobState(j);
+		saveJob(j);
+	}, []);
 
 	const setDraft = useCallback((d: Draft) => {
 		setDraftState(d);
@@ -183,6 +189,8 @@ export default function App() {
 					}}
 					onRebuild={() => startRebuild(check.run)}
 					onAnother={goHome}
+					job={job}
+					onJob={setJob}
 				/>
 			);
 		else if (check.kind === "scanned") body = <Scanned run={check.run} desktop={desktop} onScratch={startScratch} onChoose={chooseFile} />;
@@ -198,6 +206,7 @@ export default function App() {
 					making={making}
 					error={makeError}
 					onCheckFile={goHome}
+					posting={job}
 				/>
 			);
 		else

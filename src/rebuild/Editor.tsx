@@ -1,5 +1,8 @@
 import { ArrowLeft, ArrowRight, Check, ChevronDown, FileCheck, Lock, Plus } from "lucide-react";
 import { type ReactNode, useMemo, useRef, useState } from "react";
+import type { Job as Posting } from "../job/job";
+import { termsOf } from "../job/job";
+import { missingFrom } from "../job/terms";
 import { lineRef, plural } from "../lib/format";
 import { Bubble } from "../ui/Bubble";
 import { LinkButton, PrimaryButton, SecondaryButton } from "../ui/Button";
@@ -141,6 +144,7 @@ export function Editor({
 	making,
 	error,
 	onCheckFile,
+	posting = null,
 }: {
 	draft: Draft;
 	onChange: (d: Draft) => void;
@@ -149,6 +153,8 @@ export function Editor({
 	making: boolean;
 	error: string | null;
 	onCheckFile: () => void;
+	/** A job posting pasted on the results, to show what the draft doesn't mention yet. */
+	posting?: Posting | null;
 }) {
 	const [current, setCurrent] = useState<SectionKey>("contact");
 	const [openJob, setOpenJob] = useState<string | null>(draft.jobs[0]?.id ?? null);
@@ -165,6 +171,18 @@ export function Editor({
 	const top = useRef<HTMLDivElement>(null);
 
 	const pages = estimatePages(plain);
+
+	// What the job posting names that the draft doesn't mention anywhere yet.
+	const notYet = useMemo(() => {
+		if (!posting) return [];
+		const text = [
+			plain.name,
+			...plain.contact,
+			...plain.sections.flatMap((sec) => [sec.title, ...sec.blocks.flatMap((b) => Object.values(b).flat(2).filter((v): v is string => typeof v === "string"))]),
+		].join("\n");
+		return missingFrom(termsOf(posting), text);
+	}, [posting, plain]);
+	const addSkill = (label: string) => set({ skills: draft.skills.trim() ? `${draft.skills.trim().replace(/,\s*$/, "")}, ${label}` : label });
 
 	const go = (key: SectionKey) => {
 		const checked = draft.checked.includes(current) ? draft.checked : [...draft.checked, current];
@@ -274,14 +292,39 @@ export function Editor({
 				);
 			case "skills":
 				return (
-					<AreaField
-						label="Skills"
-						from={from(draft.from.skills)}
-						value={draft.skills}
-						onChange={(e) => set({ skills: e.target.value })}
-						hint="Separate them with commas."
-						rows={4}
-					/>
+					<div className="space-y-6">
+						<AreaField
+							label="Skills"
+							from={from(draft.from.skills)}
+							value={draft.skills}
+							onChange={(e) => set({ skills: e.target.value })}
+							hint="Separate them with commas."
+							rows={4}
+						/>
+						{notYet.length > 0 && (
+							<section aria-labelledby="not-yet" className="rounded-box border border-dropout-line bg-sheet-tint px-4 py-4">
+								<h3 id="not-yet" className="text-[15px] leading-5 font-semibold text-graphite">
+									The job posting names these. Your CV doesn't mention them yet.
+								</h3>
+								<p className="mt-1 text-[14px] leading-5 text-graphite-2">Add one only if it's true for you. A person reads your CV after the robot does.</p>
+								<ul className="mt-3 flex flex-wrap gap-2">
+									{notYet.map((t) => (
+										<li key={t.label}>
+											<button
+												type="button"
+												onClick={() => addSkill(t.label)}
+												className="inline-flex h-9 items-center gap-1.5 rounded-box border border-dropout-line bg-sheet px-3 text-[15px] leading-5 font-semibold text-graphite hover:border-mark"
+											>
+												<Plus size={15} strokeWidth={2} aria-hidden="true" />
+												<span className="sr-only">Add </span>
+												{t.label}
+											</button>
+										</li>
+									))}
+								</ul>
+							</section>
+						)}
+					</div>
 				);
 			case "certificates":
 				return (

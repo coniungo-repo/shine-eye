@@ -4,6 +4,8 @@ import type { Target } from "../core/types";
 import { pace, useReading } from "../lib/hooks";
 import { plural } from "../lib/format";
 import { finishLine, verdict } from "../lib/verdict";
+import type { Job } from "../job/job";
+import { JobPanel } from "../job/JobPanel";
 import { SheetColumn } from "../sheet/SheetColumn";
 import { LinkButton, PrimaryButton, SecondaryButton } from "../ui/Button";
 import { Tally } from "../ui/Tally";
@@ -15,7 +17,7 @@ import { RobotLines } from "./RobotLines";
 import { pageOfLine, type Run } from "./run";
 import { useCopy } from "./useCopy";
 
-type Panel = "fix" | "read" | "filed";
+type Panel = "fix" | "read" | "filed" | "job";
 
 export function Results({
 	run,
@@ -23,12 +25,16 @@ export function Results({
 	onTarget,
 	onRebuild,
 	onAnother,
+	job,
+	onJob,
 }: {
 	run: Run;
 	desktop: boolean;
 	onTarget: (t: Target) => void;
 	onRebuild: () => void;
 	onAnother: () => void;
+	job: Job | null;
+	onJob: (job: Job | null) => void;
 }) {
 	const { report, numbered, pages, analysis } = run;
 	const lines = analysis.doc.lines;
@@ -109,6 +115,19 @@ export function Results({
 			desktop={desktop}
 			switchBelow={!desktop}
 			{...(desktop ? {} : { title: "How it read the page" })}
+		/>
+	);
+
+	const jobPanel = (
+		<JobPanel
+			run={run}
+			job={job}
+			onJob={onJob}
+			onLine={(n) => {
+				setPage(pageOfLine(run, n));
+				if (!desktop) document.getElementById("read-page")?.parentElement?.scrollIntoView({ behavior: "smooth" });
+			}}
+			desktop={desktop}
 		/>
 	);
 
@@ -201,6 +220,7 @@ export function Results({
 			{ id: "fix", label: "What to fix", count: String(numbered.length) },
 			{ id: "read", label: "What the robot read", count: plural(lines.length, "line") },
 			{ id: "filed", label: "What it filed" },
+			{ id: "job", label: "Against a job" },
 		];
 		return (
 			<main className="mx-auto max-w-[1248px] px-6 pt-9 pb-16">
@@ -245,6 +265,7 @@ export function Results({
 							{panel === "fix" && nextStep}
 							{panel === "read" && readPanel}
 							{panel === "filed" && <Filed parsed={analysis.parsed} />}
+							{panel === "job" && jobPanel}
 						</div>
 					</div>
 				</div>
@@ -297,6 +318,9 @@ export function Results({
 
 			<section className="border-t border-dropout-line px-6 py-8" aria-label="What to fix">
 				{clean ? cleanSummary : groups}
+			</section>
+			<section className="border-t border-dropout-line bg-sheet-tint px-6 py-8" aria-label="Against a job">
+				{jobPanel}
 			</section>
 			{nextStep}
 		</main>
