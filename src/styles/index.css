@@ -1,0 +1,258 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/martian-mono/wdth.css";
+@import "tailwindcss";
+
+/* Tokens from DESIGN.md. Paper, DESIGN.md and this file change together. */
+@theme {
+	--color-*: initial;
+	--color-sheet: #ffffff;
+	--color-sheet-tint: #edf5f0;
+	--color-dropout-line: #cfe6d8;
+	--color-dropout: #7dbf9c;
+	--color-dropout-ink: #1f5e45;
+	--color-graphite: #1c1f22;
+	--color-graphite-2: #4a5056;
+	--color-graphite-3: #646b71;
+	--color-mark: #000000;
+	--color-blue: #1d4fb8;
+	--color-blocker: #b42318;
+	--color-serious: #b54708;
+	--color-fix: #8a6100;
+	--color-minor: #5b6672;
+	--color-serious-tint: #f9ebdd;
+	--color-fix-tint: #f6eeda;
+	--color-minor-tint: #eceef0;
+	--color-pass-tint: #e6ecf8;
+	--color-transparent: transparent;
+	--color-current: currentColor;
+
+	--font-sans: "Archivo Variable", "Archivo", ui-sans-serif, system-ui, sans-serif;
+	--font-mono: "Martian Mono Variable", "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+	--radius-box: 3px;
+	--radius-inset: 2px;
+	--radius-field: 3px 3px 0 0;
+
+	--shadow-sheet: 0 1px 2px rgba(28, 31, 34, 0.06), 0 18px 40px rgba(28, 31, 34, 0.1);
+
+	--breakpoint-lg: 64rem;
+}
+
+/* Type roles. Sizes never go under 13px. */
+@utility type-display {
+	font-size: 64px;
+	line-height: 64px;
+	font-weight: 650;
+	letter-spacing: -0.03em;
+	font-stretch: 80%;
+	text-wrap: balance;
+}
+@utility type-display-phone {
+	font-size: 44px;
+	line-height: 44px;
+	font-weight: 650;
+	letter-spacing: -0.03em;
+	font-stretch: 80%;
+	text-wrap: balance;
+}
+@utility type-headline {
+	font-size: 48px;
+	line-height: 52px;
+	font-weight: 650;
+	letter-spacing: -0.03em;
+	font-stretch: 80%;
+	text-wrap: balance;
+}
+@utility type-headline-phone {
+	font-size: 36px;
+	line-height: 40px;
+	font-weight: 650;
+	letter-spacing: -0.03em;
+	font-stretch: 80%;
+	text-wrap: balance;
+}
+@utility type-title {
+	font-size: 22px;
+	line-height: 28px;
+	font-weight: 650;
+	letter-spacing: -0.02em;
+	font-stretch: 80%;
+}
+@utility type-row {
+	font-size: 17px;
+	line-height: 24px;
+	font-weight: 600;
+}
+@utility type-lead {
+	font-size: 19px;
+	line-height: 29px;
+	color: var(--color-graphite-2);
+	text-wrap: pretty;
+}
+@utility type-body {
+	font-size: 16px;
+	line-height: 25px;
+	text-wrap: pretty;
+}
+@utility type-small {
+	font-size: 14px;
+	line-height: 20px;
+}
+@utility type-label {
+	font-size: 13px;
+	line-height: 16px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	font-stretch: 75%;
+	text-transform: uppercase;
+	color: var(--color-dropout-ink);
+}
+@utility type-label-panel {
+	font-size: 14px;
+	line-height: 16px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	font-stretch: 75%;
+	text-transform: uppercase;
+	color: var(--color-dropout-ink);
+}
+@utility type-chip {
+	font-size: 13px;
+	line-height: 16px;
+	font-weight: 600;
+}
+@utility type-button {
+	font-size: 17px;
+	line-height: 20px;
+	font-weight: 600;
+}
+@utility type-button-2 {
+	font-size: 16px;
+	line-height: 20px;
+	font-weight: 600;
+}
+@utility type-wordmark {
+	font-size: 22px;
+	line-height: 28px;
+	font-weight: 700;
+	letter-spacing: -0.03em;
+	font-stretch: 87.5%;
+}
+@utility type-robot {
+	font-family: var(--font-mono);
+	font-size: 14px;
+	line-height: 20px;
+	font-stretch: 87.5%;
+}
+@utility type-robot-ref {
+	font-family: var(--font-mono);
+	font-size: 13px;
+	line-height: 16px;
+	font-stretch: 87.5%;
+}
+@utility type-robot-quote {
+	font-family: var(--font-mono);
+	font-size: 15px;
+	line-height: 22px;
+	font-stretch: 87.5%;
+}
+
+/* A link: 15px, underlined 1px, in a row tall enough to tap. */
+@utility link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 15px;
+	line-height: 20px;
+	font-weight: 500;
+	color: var(--color-graphite);
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+	cursor: pointer;
+	&:hover {
+		text-decoration-thickness: 2px;
+		color: var(--color-mark);
+	}
+}
+
+@layer base {
+	html {
+		background: var(--color-sheet);
+		color: var(--color-graphite);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		text-rendering: optimizeLegibility;
+		scrollbar-color: var(--color-graphite-3) var(--color-sheet-tint);
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	body {
+		min-height: 100dvh;
+		font-size: 16px;
+		line-height: 25px;
+	}
+
+	::selection {
+		background: var(--color-mark);
+		color: var(--color-sheet);
+	}
+
+	input,
+	textarea {
+		caret-color: var(--color-mark);
+	}
+
+	/* Headings get focus when a new screen opens, for screen readers. No ring for that. */
+	h1[tabindex="-1"]:focus {
+		outline: none;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-mark);
+		outline-offset: 2px;
+		border-radius: var(--radius-box);
+	}
+
+	button,
+	[role="tab"],
+	[role="radio"],
+	label {
+		cursor: pointer;
+	}
+
+	button:disabled {
+		cursor: not-allowed;
+	}
+
+	::-webkit-scrollbar {
+		width: 10px;
+		height: 10px;
+	}
+	::-webkit-scrollbar-track {
+		background: var(--color-sheet-tint);
+	}
+	::-webkit-scrollbar-thumb {
+		background: var(--color-graphite-3);
+		border: 3px solid var(--color-sheet-tint);
+		border-radius: 999px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+@keyframes caret-blink {
+	50% {
+		opacity: 0;
+	}
+}
