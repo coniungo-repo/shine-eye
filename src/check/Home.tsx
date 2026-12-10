@@ -2,6 +2,8 @@ import { AlertCircle, ArrowRight, FileUp, Lock } from "lucide-react";
 import { type DragEvent, type ReactNode, useRef, useState } from "react";
 import type { FileProblem } from "../core/analyze";
 import type { Target } from "../core/types";
+import type { Job } from "../job/job";
+import { JobStep } from "../job/JobStep";
 import { EXAMPLE } from "../sheet/example";
 import { AnswerSheet } from "../sheet/AnswerSheet";
 import { Legend } from "../sheet/Legend";
@@ -40,6 +42,8 @@ export function Home({
 	problem,
 	onScratch,
 	onExample,
+	job,
+	onJob,
 }: {
 	desktop: boolean;
 	target: Target;
@@ -49,6 +53,8 @@ export function Home({
 	problem: Problem | null;
 	onScratch: () => void;
 	onExample: () => void;
+	job: Job | null;
+	onJob: (job: Job | null) => void;
 }) {
 	const input = useRef<HTMLInputElement>(null);
 	const [over, setOver] = useState(false);
@@ -125,7 +131,11 @@ export function Home({
 				/>
 			</Step>
 			<div className="border-t border-dropout-line" />
-			<Step n={2} label="Your CV" tint>
+			<Step n={2} label="The job (optional)">
+				<JobStep job={job} onJob={onJob} desktop={desktop} />
+			</Step>
+			<div className="border-t border-dropout-line" />
+			<Step n={3} label="Your CV" tint>
 				{fileInput}
 				{yourCv}
 				<p className={`mt-4 flex items-center gap-2 text-[14px] leading-5 text-dropout-ink ${desktop ? "" : "justify-center"}`}>

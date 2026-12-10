@@ -167,7 +167,7 @@ export default function App() {
 	if (tab === "check") {
 		if (check.kind === "home")
 			body = (
-				<Home desktop={desktop} target={target} onTarget={setTarget} onFile={onFile} busy={busy} problem={check.problem} onScratch={startScratch} onExample={onExample} />
+				<Home desktop={desktop} target={target} onTarget={setTarget} onFile={onFile} busy={busy} problem={check.problem} onScratch={startScratch} onExample={onExample} job={job} onJob={setJob} />
 			);
 		else if (check.kind === "reading")
 			body = (

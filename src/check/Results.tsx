@@ -40,7 +40,8 @@ export function Results({
 	const lines = analysis.doc.lines;
 	const v = verdict(report, run.target);
 	const clean = v.tone === "clean";
-	const [panel, setPanel] = useState<Panel>(clean ? "read" : "fix");
+	// A posting pasted before the check means the person came to compare, so start there.
+	const [panel, setPanel] = useState<Panel>(() => (job ? "job" : clean ? "read" : "fix"));
 	const [open, setOpen] = useState<Set<number>>(() => new Set(numbered[0] && !clean ? [1] : []));
 	const [active, setActive] = useState<number | null>(null);
 	const [page, setPage] = useState(1);
@@ -293,6 +294,12 @@ export function Results({
 				<div className="mt-6 flex flex-col items-center gap-1">{actions}</div>
 			</div>
 
+			{job && (
+				<section className="border-t border-dropout-line bg-sheet-tint px-6 py-8" aria-label="Against a job">
+					{jobPanel}
+				</section>
+			)}
+
 			<section className="border-t border-dropout-line bg-sheet-tint px-6 py-8" aria-labelledby="robot-read">
 				<h2 id="robot-read" className="type-title text-graphite">
 					What the robot read
@@ -319,9 +326,11 @@ export function Results({
 			<section className="border-t border-dropout-line px-6 py-8" aria-label="What to fix">
 				{clean ? cleanSummary : groups}
 			</section>
-			<section className="border-t border-dropout-line bg-sheet-tint px-6 py-8" aria-label="Against a job">
-				{jobPanel}
-			</section>
+			{!job && (
+				<section className="border-t border-dropout-line bg-sheet-tint px-6 py-8" aria-label="Against a job">
+					{jobPanel}
+				</section>
+			)}
 			{nextStep}
 		</main>
 	);
